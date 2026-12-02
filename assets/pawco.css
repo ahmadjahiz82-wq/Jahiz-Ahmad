@@ -13,6 +13,13 @@
 }
 
 /* ---------- Typography ---------- */
+body {
+  letter-spacing: 0.01rem;
+}
+.pc-section-heading,
+.pc-legal__title {
+  text-wrap: balance;
+}
 h1, h2, h3, h4, h5,
 .h0, .h1, .h2, .h3, .h4, .h5 {
   letter-spacing: -0.01em;
@@ -257,9 +264,10 @@ h1, h2, h3, h4, h5,
 }
 .pc-hero__heading {
   margin: 0 0 2.4rem;
-  font-size: clamp(4.2rem, 2.6rem + 4.4vw, 8.4rem);
-  line-height: 1.02;
+  font-size: clamp(4rem, 2.4rem + 3.4vw, 7rem);
+  line-height: 1.04;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .pc-hero__accent {
   display: block;
