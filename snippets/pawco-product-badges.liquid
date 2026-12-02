@@ -1,0 +1,46 @@
+{% doc %}
+  Renders brand labels (Bestseller / Neu / −X %) for a product, driven by product tags configured in the theme settings.
+
+  @param {product} product - The product.
+  @param {string} [context] - `card` or `product`. Defaults to `card`.
+
+  @example
+  {% render 'pawco-product-badges', product: card_product, context: 'card' %}
+{% enddoc %}
+{%- liquid
+  assign bestseller_tag = settings.pawco_bestseller_tag | strip | downcase
+  assign new_tag = settings.pawco_new_tag | strip | downcase
+  assign is_bestseller = false
+  assign is_new = false
+  for tag in product.tags
+    assign t = tag | strip | downcase
+    if bestseller_tag != blank and t == bestseller_tag
+      assign is_bestseller = true
+    endif
+    if new_tag != blank and t == new_tag
+      assign is_new = true
+    endif
+  endfor
+
+  assign show_percent = false
+  if settings.pawco_sale_percent and product.available and product.compare_at_price > product.price
+    assign show_percent = true
+    assign saving = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+-%}
+{%- if is_bestseller or is_new or show_percent -%}
+  <span class="pc-badges pc-badges--{{ context | default: 'card' }}">
+    {%- if is_bestseller -%}
+      <span class="pc-badge pc-badge--bestseller">
+        {%- render 'pawco-icon', icon: 'star' -%}
+        {{- settings.pawco_bestseller_label | escape -}}
+      </span>
+    {%- endif -%}
+    {%- if is_new -%}
+      <span class="pc-badge pc-badge--new">{{ settings.pawco_new_label | escape }}</span>
+    {%- endif -%}
+    {%- if show_percent and context == 'product' -%}
+      <span class="pc-badge pc-badge--sale">−{{ saving }} %</span>
+    {%- endif -%}
+  </span>
+{%- endif -%}

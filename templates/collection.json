@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "trust": {
+      "type": "pawco-trust-bar",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Kostenloser Versand",
+            "text": "Ohne Mindestbestellwert"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Sicher & robust",
+            "text": "Für den Hundealltag entwickelt"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "title": "Schneller Versand aus DE",
+            "text": "Sorgfältig verpackt"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "title": "Von Hundemenschen",
+            "text": "Mit Liebe ausgewählt"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-3",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid",
+    "trust"
+  ]
+}

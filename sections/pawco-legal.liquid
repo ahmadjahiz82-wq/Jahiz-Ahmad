@@ -1,0 +1,95 @@
+{%- liquid
+  assign policy = nil
+  case section.settings.policy
+    when 'privacy'
+      assign policy = shop.privacy_policy
+    when 'terms'
+      assign policy = shop.terms_of_service
+    when 'refund'
+      assign policy = shop.refund_policy
+    when 'shipping'
+      assign policy = shop.shipping_policy
+  endcase
+-%}
+<section
+  class="pc-legal color-{{ section.settings.color_scheme }} gradient"
+  style="--pc-pt: {{ section.settings.padding_top }}px; --pc-pb: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="PcLegalHeading-{{ section.id }}"
+>
+  <div class="page-width page-width--narrow">
+    <h1 id="PcLegalHeading-{{ section.id }}" class="pc-legal__title">
+      {{ section.settings.title | default: page.title | escape }}
+    </h1>
+    {%- if section.settings.updated != blank -%}
+      <p class="pc-legal__updated">{{ section.settings.updated | escape }}</p>
+    {%- endif -%}
+
+    {%- if request.design_mode and section.settings.show_editor_hint -%}
+      <div class="pc-demo-note pc-demo-note--block">
+        {% render 'pawco-icon', icon: 'sparkle' %}
+        <span>{{ 'pawco.legal.editor_hint' | t }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- if policy != blank and policy.body != blank -%}
+      <div class="pc-legal__body rte">{{ policy.body }}</div>
+    {%- elsif section.settings.use_page_content and page.content != blank -%}
+      <div class="pc-legal__body rte">{{ page.content }}</div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      <div class="pc-legal__block" {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}
+          <h2 class="pc-legal__heading h3">{{ block.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <div class="rte">{{ block.settings.text }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PAW & CO. Rechtstext",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Struktur für Pflichtseiten. Alle [PLATZHALTER] müssen ersetzt werden. Rechtstexte bitte von einem Anwalt oder einem Rechtstext-Anbieter übernehmen – diese Vorlage ist keine Rechtsberatung."
+    },
+    { "type": "text", "id": "title", "label": "Überschrift", "info": "Leer = Seitentitel" },
+    { "type": "text", "id": "updated", "label": "Stand", "default": "Stand: [PLATZHALTER: TT.MM.JJJJ]" },
+    {
+      "type": "select",
+      "id": "policy",
+      "label": "Shopify-Richtlinie anzeigen",
+      "info": "Zeigt den Text aus Einstellungen → Richtlinien. So pflegst du den Text nur an einer Stelle.",
+      "options": [
+        { "value": "none", "label": "Keine" },
+        { "value": "privacy", "label": "Datenschutzerklärung" },
+        { "value": "terms", "label": "AGB / Nutzungsbedingungen" },
+        { "value": "refund", "label": "Widerrufs- / Rückgaberichtlinie" },
+        { "value": "shipping", "label": "Versandrichtlinie" }
+      ],
+      "default": "none"
+    },
+    { "type": "checkbox", "id": "use_page_content", "label": "Seiteninhalt aus dem Admin anzeigen", "default": true },
+    { "type": "checkbox", "id": "show_editor_hint", "label": "Hinweis im Editor zeigen", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Abschnitt",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "PAW & CO. Rechtstext" }]
+}
+{% endschema %}

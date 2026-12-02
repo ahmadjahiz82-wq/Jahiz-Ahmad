@@ -1,0 +1,173 @@
+{%- liquid
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign show_demo = false
+  if request.design_mode and review_blocks.size == 0 and section.settings.show_demo
+    assign show_demo = true
+  endif
+  assign has_content = false
+  if review_blocks.size > 0 or app_blocks.size > 0 or show_demo
+    assign has_content = true
+  endif
+-%}
+{%- if has_content -%}
+  <section
+    class="pc-reviews color-{{ section.settings.color_scheme }} gradient"
+    style="--pc-pt: {{ section.settings.padding_top }}px; --pc-pb: {{ section.settings.padding_bottom }}px;"
+    aria-labelledby="PcReviewsHeading-{{ section.id }}"
+  >
+    <div class="page-width">
+      <div class="pc-section-head pc-section-head--center">
+        <div>
+          <h2 id="PcReviewsHeading-{{ section.id }}" class="pc-section-heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+          {%- if section.settings.subheading != blank -%}
+            <p class="pc-section-sub">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.summary != blank -%}
+            <p class="pc-reviews__summary">
+              <span class="pc-stars" aria-hidden="true">
+                {%- for i in (1..5) -%}{% render 'pawco-icon', icon: 'star' %}{%- endfor -%}
+              </span>
+              <span>{{ section.settings.summary | escape }}</span>
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in app_blocks -%}
+        <div class="pc-reviews__app" {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endfor -%}
+
+      {%- if review_blocks.size > 0 or show_demo -%}
+        {%- if show_demo -%}
+          <p class="pc-demo-note">
+            {% render 'pawco-icon', icon: 'sparkle' %}
+            {{ 'pawco.reviews.demo_note' | t }}
+          </p>
+        {%- endif -%}
+        <ul class="pc-reviews__grid list-unstyled" role="list">
+          {%- if show_demo -%}
+            {%- assign demo_names = 'Lena & Balu,Tobias & Frieda,Aylin & Kiwi' | split: ',' -%}
+            {%- assign demo_texts = 'Beispieltext: Hier steht später eine echte Bewertung deiner Kundschaft – kurz, ehrlich und mit Foto vom Hund.|Beispieltext: Echte Bewertungen mit Hundefoto schaffen mehr Vertrauen als jede Werbeaussage.|Beispieltext: Lege echte Bewertungen als Blöcke an oder füge den App-Block deiner Bewertungs-App hinzu.' | split: '|' -%}
+            {%- for name in demo_names -%}
+              <li class="pc-review pc-review--demo">
+                <div class="pc-review__photo pc-review__photo--empty" aria-hidden="true">{% render 'pawco-icon', icon: 'paw' %}</div>
+                <div class="pc-review__body">
+                  <span class="pc-stars" aria-hidden="true">
+                    {%- for i in (1..5) -%}{% render 'pawco-icon', icon: 'star' %}{%- endfor -%}
+                  </span>
+                  <p class="pc-review__text">{{ demo_texts[forloop.index0] }}</p>
+                  <p class="pc-review__author">{{ name }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+
+          {%- for block in review_blocks -%}
+            {%- assign rating = block.settings.rating -%}
+            <li class="pc-review" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <div class="pc-review__photo">
+                  {{
+                    block.settings.image
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '(min-width: 990px) 30vw, 90vw',
+                      widths: '400, 600, 800',
+                      alt: block.settings.image.alt
+                  }}
+                </div>
+              {%- endif -%}
+              <div class="pc-review__body">
+                <span class="pc-stars" role="img" aria-label="{{ 'pawco.reviews.rating_label' | t: rating: rating }}">
+                  {%- for i in (1..5) -%}
+                    <span class="{% if i > rating %}pc-stars__off{% endif %}">{% render 'pawco-icon', icon: 'star' %}</span>
+                  {%- endfor -%}
+                </span>
+                {%- if block.settings.title != blank -%}
+                  <p class="pc-review__title">{{ block.settings.title | escape }}</p>
+                {%- endif -%}
+                <p class="pc-review__text">{{ block.settings.text | escape }}</p>
+                <p class="pc-review__author">
+                  {{ block.settings.author | escape }}
+                  {%- if block.settings.verified -%}
+                    <span class="pc-review__verified">
+                      {% render 'pawco-icon', icon: 'check' %}
+                      {{ 'pawco.reviews.verified' | t }}
+                    </span>
+                  {%- endif -%}
+                </p>
+                {%- if block.settings.product != blank -%}
+                  <a class="pc-review__product" href="{{ block.settings.product.url }}">
+                    {{ block.settings.product.title | escape }}
+                    {% render 'pawco-icon', icon: 'arrow-right' %}
+                  </a>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+
+          {%- if section.settings.ugc_heading != blank -%}
+            <li class="pc-review pc-review--ugc">
+              <div class="pc-review__upload" aria-hidden="true">
+                {% render 'pawco-icon', icon: 'plus' %}
+              </div>
+              <p class="pc-review__title">{{ section.settings.ugc_heading | escape }}</p>
+              <p class="pc-review__text">{{ section.settings.ugc_text | escape }}</p>
+              {%- if section.settings.ugc_link != blank and section.settings.ugc_label != blank -%}
+                <a href="{{ section.settings.ugc_link }}" class="button button--secondary">{{ section.settings.ugc_label | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PAW & CO. Bewertungen",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Nur echte Bewertungen eintragen – erfundene Bewertungen sind in Deutschland unzulässig. Ohne Bewertungs-Blöcke ist die Sektion im Shop unsichtbar; im Editor erscheinen dann Beispielkarten."
+    },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Glückliche Hunde, ehrliche Worte" },
+    { "type": "text", "id": "subheading", "label": "Unterzeile", "default": "Was unsere Kundinnen und Kunden über PAW & CO. sagen." },
+    { "type": "text", "id": "summary", "label": "Gesamtbewertung (optional)", "info": "Nur mit echten, belegbaren Zahlen, z. B. „4,8 von 5 aus 126 Bewertungen“." },
+    { "type": "checkbox", "id": "show_demo", "label": "Beispielkarten im Editor zeigen", "default": true },
+    { "type": "header", "content": "Foto-Aufruf" },
+    { "type": "text", "id": "ugc_heading", "label": "Titel", "default": "Zeig uns deinen Hund!" },
+    { "type": "text", "id": "ugc_text", "label": "Text", "default": "Teile dein Foto mit #pawandco – die schönsten Bilder zeigen wir hier." },
+    { "type": "text", "id": "ugc_label", "label": "Button-Text", "default": "Foto teilen" },
+    { "type": "url", "id": "ugc_link", "label": "Button-Link", "info": "Z. B. dein Instagram-Profil oder das Formular deiner Bewertungs-App." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review",
+      "name": "Bewertung",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Hundefoto" },
+        { "type": "range", "id": "rating", "label": "Sterne", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Titel" },
+        { "type": "textarea", "id": "text", "label": "Bewertungstext" },
+        { "type": "text", "id": "author", "label": "Name (z. B. „Lena & Balu“)" },
+        { "type": "checkbox", "id": "verified", "label": "Verifizierter Kauf", "info": "Nur aktivieren, wenn der Kauf tatsächlich geprüft wurde.", "default": false },
+        { "type": "product", "id": "product", "label": "Bewertetes Produkt (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "PAW & CO. Bewertungen" }]
+}
+{% endschema %}

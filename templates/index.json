@@ -1,0 +1,379 @@
+{
+  "sections": {
+    "hero": {
+      "type": "pawco-hero",
+      "blocks": {
+        "usp-1": {
+          "type": "usp",
+          "settings": {
+            "text": "Kostenloser Versand ohne Mindestbestellwert"
+          }
+        },
+        "usp-2": {
+          "type": "usp",
+          "settings": {
+            "text": "Schneller Versand aus Deutschland"
+          }
+        }
+      },
+      "block_order": [
+        "usp-1",
+        "usp-2"
+      ],
+      "settings": {
+        "layout": "split",
+        "image": "",
+        "image_badge": "Neu: Kauspielzeug für Power-Kauer",
+        "kicker": "Premium-Hundezubehör",
+        "heading": "Für die, die immer",
+        "heading_accent": "auf dich warten.",
+        "text": "<p>Robustes Spielzeug, Leinen und Alltagsbegleiter – mit Liebe zum Detail gestaltet, damit dein Hund sicher spielt und ihr jeden Tag gemeinsam genießt.</p>",
+        "button_1_label": "Jetzt entdecken",
+        "button_1_link": "",
+        "button_2_label": "Passendes Spielzeug finden",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 32,
+        "padding_bottom": 56
+      }
+    },
+    "trust": {
+      "type": "pawco-trust-bar",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Kostenloser Versand",
+            "text": "Ohne Mindestbestellwert"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Sicher & robust",
+            "text": "Für den Hundealltag entwickelt"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "title": "Schneller Versand aus DE",
+            "text": "Sorgfältig verpackt"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "title": "Von Hundemenschen",
+            "text": "Mit Liebe ausgewählt"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-3",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "collections": {
+      "type": "pawco-collection-showcase",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Bestseller",
+            "caption": "Die Lieblinge unserer Community",
+            "icon": "star"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Spielzeug",
+            "caption": "Kauen, zerren, apportieren",
+            "icon": "bone",
+            "image": "shopify://shop_images/pawco-kauspielzeug-rot.png"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Leinen & Geschirre",
+            "caption": "Sicher unterwegs",
+            "icon": "paw"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "Neuheiten",
+            "caption": "Frisch eingetroffen",
+            "icon": "sparkle"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Finde, was zu euch passt",
+        "subheading": "Vom ersten Spaziergang bis zum hundertsten Lieblingsspielzeug.",
+        "link_label": "Alle Kategorien",
+        "link": "",
+        "feature_first": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 40
+      }
+    },
+    "bestsellers": {
+      "type": "pawco-product-slider",
+      "settings": {
+        "heading": "Unsere Bestseller",
+        "subheading": "Von unserer Community am häufigsten gewählt.",
+        "collection": "",
+        "products_to_show": 8,
+        "view_all_label": "Alle Bestseller",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_rating": false,
+        "quick_add": "standard",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 88
+      }
+    },
+    "advisor": {
+      "type": "pawco-dog-advisor",
+      "blocks": {
+        "r1": {
+          "type": "result",
+          "settings": {
+            "size": "any",
+            "chew": "soft",
+            "title": "Sanfte Spielgefährten",
+            "text": "Weiche, aber langlebige Spielzeuge in Größe [größe] – ideal für Hunde, die lieber tragen und kuscheln als zerlegen.",
+            "collection": "",
+            "button_label": "Sanfte Spielzeuge ansehen"
+          }
+        },
+        "r2": {
+          "type": "result",
+          "settings": {
+            "size": "any",
+            "chew": "normal",
+            "title": "Unsere Allrounder",
+            "text": "Robuste Kau-, Zerr- und Wurfspielzeuge in Größe [größe] für den täglichen Spielspaß.",
+            "collection": "",
+            "button_label": "Allrounder ansehen"
+          }
+        },
+        "r3": {
+          "type": "result",
+          "settings": {
+            "size": "any",
+            "chew": "power",
+            "title": "Für echte Power-Kauer",
+            "text": "Unsere widerstandsfähigsten Kauspielzeuge in Größe [größe]. Tipp: Im Zweifel lieber eine Nummer größer wählen.",
+            "collection": "",
+            "button_label": "Robuste Kauspielzeuge ansehen"
+          }
+        },
+        "r4": {
+          "type": "result",
+          "settings": {
+            "size": "any",
+            "chew": "any",
+            "title": "Unsere Empfehlung",
+            "text": "Stöbere durch unsere Spielzeuge in Größe [größe].",
+            "collection": "",
+            "button_label": "Alle Spielzeuge ansehen"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "story": {
+      "type": "pawco-brand-story",
+      "settings": {
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "compare": {
+      "type": "pawco-comparison",
+      "blocks": {
+        "k1": {
+          "type": "row",
+          "settings": {
+            "feature": "Langlebige, ausgewählte Materialien",
+            "us": "yes",
+            "them": "partial"
+          }
+        },
+        "k2": {
+          "type": "row",
+          "settings": {
+            "feature": "Größenberatung passend zu deinem Hund",
+            "us": "yes",
+            "them": "no"
+          }
+        },
+        "k3": {
+          "type": "row",
+          "settings": {
+            "feature": "Kostenloser Versand ohne Mindestbestellwert",
+            "us": "yes",
+            "them": "no"
+          }
+        },
+        "k4": {
+          "type": "row",
+          "settings": {
+            "feature": "Durchdachtes Design für Alltag & Spiel",
+            "us": "yes",
+            "them": "partial"
+          }
+        },
+        "k5": {
+          "type": "row",
+          "settings": {
+            "feature": "Persönlicher Kundenservice",
+            "us": "yes",
+            "them": "no"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "reviews": {
+      "type": "pawco-reviews",
+      "settings": {
+        "show_demo": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 88,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "pawco-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Größe ist die richtige für meinen Hund?",
+            "answer": "<p>Orientiere dich an Gewicht und Kauverhalten deines Hundes – unser Hunde-Berater hilft dir mit zwei Fragen. Im Zweifel lieber eine Nummer größer wählen, damit nichts verschluckt werden kann.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Versand?",
+            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. [PLATZHALTER: Lieferzeit, z. B. 1–3 Werktage innerhalb Deutschlands]</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Sind eure Spielzeuge unzerstörbar?",
+            "answer": "<p>Ehrlich gesagt: Kein Spielzeug ist unzerstörbar. Unsere Kauspielzeuge sind für intensives Spielen gemacht. Prüfe sie trotzdem regelmäßig auf Beschädigungen, ersetze sie rechtzeitig und lass deinen Hund beim Kauen nicht unbeaufsichtigt.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Aus welchen Materialien bestehen eure Produkte?",
+            "answer": "<p>[PLATZHALTER: Materialangaben je Produktlinie]. Alle Details findest du auf der jeweiligen Produktseite unter „Material & Sicherheit“.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Wie reinige ich Spielzeug und Leinen?",
+            "answer": "<p>[PLATZHALTER: Pflegehinweise, z. B. mit warmem Wasser und milder Seife reinigen und an der Luft trocknen lassen].</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich meine Bestellung zurückgeben?",
+            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserer Widerrufsbelehrung.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Zahlungsarten bietet ihr an?",
+            "answer": "<p>[PLATZHALTER: z. B. PayPal, Kreditkarte, Klarna, Apple Pay – je nach Einstellung in deinem Shop].</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "collections",
+    "bestsellers",
+    "advisor",
+    "story",
+    "compare",
+    "reviews",
+    "faq"
+  ]
+}

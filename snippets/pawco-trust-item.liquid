@@ -1,0 +1,21 @@
+{% doc %}
+  Renders one trust item (icon + title + text) as an <li>. Shared by the trust bar section and the product page trust block.
+
+  @param {string} icon - Icon name passed to pawco-icon.
+  @param {string} title - Bold title.
+  @param {string} [text] - Supporting text.
+  @param {boolean} [compact] - Compact variant for the product page.
+  @param {block} [block] - Block whose editor attributes are applied.
+
+  @example
+  {% render 'pawco-trust-item', icon: 'truck', title: 'Kostenloser Versand', text: 'Ohne Mindestbestellwert' %}
+{% enddoc %}
+<li class="pc-trust-item{% if compact %} pc-trust-item--compact{% endif %}" {% if block %}{{ block.shopify_attributes }}{% endif %}>
+  <span class="pc-trust-item__icon">{% render 'pawco-icon', icon: icon %}</span>
+  <span class="pc-trust-item__copy">
+    <span class="pc-trust-item__title">{{ title | escape }}</span>
+    {%- if text != blank -%}
+      <span class="pc-trust-item__text">{{ text | escape }}</span>
+    {%- endif -%}
+  </span>
+</li>

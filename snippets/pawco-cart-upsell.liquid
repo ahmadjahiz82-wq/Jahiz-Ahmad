@@ -1,0 +1,70 @@
+{% doc %}
+  Cross-sell list for the cart drawer: up to 3 available products from the collection chosen in
+  Theme settings → PAW & CO. – Marke → Warenkorb-Empfehlungen, skipping products already in the cart.
+  Single-variant products get a one-tap add button; others link to the product page.
+
+  @example
+  {% render 'pawco-cart-upsell' %}
+{% enddoc %}
+{%- assign upsell_collection = settings.pawco_upsell_collection -%}
+{%- if upsell_collection != blank and upsell_collection.products_count > 0 -%}
+  {%- liquid
+    assign in_cart_ids = cart.items | map: 'product_id' | join: ','
+    assign in_cart_ids = ',' | append: in_cart_ids | append: ','
+    assign shown = 0
+  -%}
+  {%- capture upsell_items -%}
+    {%- for upsell_product in upsell_collection.products limit: 12 -%}
+      {%- assign needle = ',' | append: upsell_product.id | append: ',' -%}
+      {%- if shown < 3 and upsell_product.available -%}
+        {%- unless in_cart_ids contains needle -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign upsell_variant = upsell_product.selected_or_first_available_variant -%}
+          <li class="pc-upsell__item">
+            <a href="{{ upsell_product.url }}" class="pc-upsell__media" tabindex="-1" aria-hidden="true">
+              {%- if upsell_product.featured_media -%}
+                {{
+                  upsell_product.featured_media
+                  | image_url: width: 160
+                  | image_tag: loading: 'lazy', width: 64, height: 64, alt: ''
+                }}
+              {%- else -%}
+                {% render 'pawco-icon', icon: 'paw' %}
+              {%- endif -%}
+            </a>
+            <div class="pc-upsell__info">
+              <a href="{{ upsell_product.url }}" class="pc-upsell__title">{{ upsell_product.title | escape }}</a>
+              <span class="pc-upsell__price">{{ upsell_variant.price | money }}</span>
+            </div>
+            {%- if upsell_product.has_only_default_variant -%}
+              <button
+                type="button"
+                class="pc-upsell__add"
+                data-pc-upsell-add="{{ upsell_variant.id }}"
+                aria-label="{{ 'pawco.upsell.add_label' | t: title: upsell_product.title | escape }}"
+              >
+                {% render 'pawco-icon', icon: 'plus' %}
+              </button>
+            {%- else -%}
+              <a
+                href="{{ upsell_product.url }}"
+                class="pc-upsell__add"
+                aria-label="{{ 'pawco.upsell.choose_label' | t: title: upsell_product.title | escape }}"
+              >
+                {% render 'pawco-icon', icon: 'arrow-right' %}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    <div class="pc-upsell">
+      <p class="pc-upsell__heading">{{ settings.pawco_upsell_heading | escape }}</p>
+      <ul class="pc-upsell__list list-unstyled" role="list">
+        {{ upsell_items }}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

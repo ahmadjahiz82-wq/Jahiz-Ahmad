@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 12
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Schreib uns",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 12,
+        "padding_bottom": 56
+      }
+    },
+    "trust": {
+      "type": "pawco-trust-bar",
+      "blocks": {
+        "c1": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Persönliche Antwort",
+            "text": "[PLATZHALTER: z. B. innerhalb von 24 Stunden an Werktagen]"
+          }
+        },
+        "c2": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "title": "Fragen zur Bestellung?",
+            "text": "Bitte gib deine Bestellnummer an"
+          }
+        },
+        "c3": {
+          "type": "item",
+          "settings": {
+            "icon": "ruler",
+            "title": "Unsicher bei der Größe?",
+            "text": "Wir beraten dich gern"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-3",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "faq": {
+      "type": "pawco-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Größe ist die richtige für meinen Hund?",
+            "answer": "<p>Orientiere dich an Gewicht und Kauverhalten deines Hundes – unser Hunde-Berater hilft dir mit zwei Fragen. Im Zweifel lieber eine Nummer größer wählen, damit nichts verschluckt werden kann.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Versand?",
+            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. [PLATZHALTER: Lieferzeit, z. B. 1–3 Werktage innerhalb Deutschlands]</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich meine Bestellung zurückgeben?",
+            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserer Widerrufsbelehrung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Schnelle Antworten",
+        "contact_label": "",
+        "enable_schema": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form",
+    "trust",
+    "faq"
+  ]
+}

@@ -1,0 +1,51 @@
+{% doc %}
+  Mobile sticky add-to-cart bar. It submits the main product form (so the selected variant and
+  Dawn's AJAX cart drawer behaviour are reused) and mirrors price + availability from the main form.
+
+  @param {product} product - The product.
+  @param {string} section_id - The main-product section id.
+  @param {string} product_form_id - Id of the main product form.
+
+  @example
+  {% render 'pawco-sticky-atc', product: product, section_id: section.id, product_form_id: product_form_id %}
+{% enddoc %}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<pc-sticky-atc
+  class="pc-sticky-atc color-scheme-2"
+  data-section="{{ section_id }}"
+  data-form="{{ product_form_id }}"
+  aria-hidden="true"
+>
+  <div class="pc-sticky-atc__inner">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 120
+        | image_tag: class: 'pc-sticky-atc__image', loading: 'lazy', width: 48, height: 48, alt: ''
+      }}
+    {%- endif -%}
+    <div class="pc-sticky-atc__info">
+      <span class="pc-sticky-atc__title">{{ product.title | escape }}</span>
+      <span class="pc-sticky-atc__price" data-sticky-price>{{ current_variant.price | money }}</span>
+    </div>
+    <button
+      type="submit"
+      form="{{ product_form_id }}"
+      name="add"
+      class="button pc-sticky-atc__button"
+      tabindex="-1"
+      data-sticky-button
+      {% unless current_variant.available %}
+        disabled
+      {% endunless %}
+    >
+      <span data-sticky-label>
+        {%- if current_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </span>
+    </button>
+  </div>
+</pc-sticky-atc>

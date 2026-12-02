@@ -1,0 +1,20 @@
+{% doc %}
+  Renders the PAW & CO. text wordmark (paw between two rules above the serif brand name).
+  Used as the logo whenever no logo image is uploaded in the theme settings.
+
+  @param {string} [modifier] - Size/colour modifier: `header`, `footer` or `hero`.
+
+  @example
+  {% render 'pawco-wordmark', modifier: 'header' %}
+{% enddoc %}
+{%- assign brand_name = settings.pawco_brand_name | default: shop.name -%}
+<span class="pc-wordmark{% if modifier %} pc-wordmark--{{ modifier }}{% endif %}">
+  {%- if settings.pawco_wordmark_paw -%}
+    <span class="pc-wordmark__ornament" aria-hidden="true">
+      <span class="pc-wordmark__rule"></span>
+      {%- render 'pawco-icon', icon: 'paw', class: 'pc-wordmark__paw' -%}
+      <span class="pc-wordmark__rule"></span>
+    </span>
+  {%- endif -%}
+  <span class="pc-wordmark__name">{{ brand_name | escape }}</span>
+</span>

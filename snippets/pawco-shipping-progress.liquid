@@ -1,0 +1,59 @@
+{% doc %}
+  Free-shipping message for the cart drawer and cart page.
+  Mode is set in Theme settings → PAW & CO. – Marke → Versand:
+  - always_free: confirmation that shipping is always free (no minimum order value)
+  - threshold: progress bar "Nur noch X bis zum kostenlosen Versand"
+  - none: renders nothing
+
+  @param {object} cart - The cart object.
+
+  @example
+  {% render 'pawco-shipping-progress', cart: cart %}
+{% enddoc %}
+{%- liquid
+  assign mode = settings.pawco_shipping_mode | default: 'always_free'
+-%}
+{%- if mode == 'always_free' -%}
+  <div class="pc-shipping pc-shipping--done" role="status">
+    <span class="pc-shipping__icon">{% render 'pawco-icon', icon: 'truck' %}</span>
+    <p class="pc-shipping__text">
+      {{ 'pawco.shipping.always_free_html' | t }}
+    </p>
+  </div>
+{%- elsif mode == 'threshold' -%}
+  {%- liquid
+    comment
+      Threshold is entered in the shop currency (whole units) and compared in cents.
+    endcomment
+    assign threshold = settings.pawco_shipping_threshold | default: 0 | times: 100 | round
+    assign remaining = threshold | minus: cart.total_price
+    assign remaining_money = remaining | money
+    if threshold > 0
+      assign percent = cart.total_price | times: 100.0 | divided_by: threshold | at_most: 100 | round
+    else
+      assign percent = 100
+    endif
+  -%}
+  <div class="pc-shipping{% if remaining <= 0 %} pc-shipping--done{% endif %}" role="status">
+    <span class="pc-shipping__icon">{% render 'pawco-icon', icon: 'truck' %}</span>
+    <div class="pc-shipping__body">
+      <p class="pc-shipping__text">
+        {%- if remaining > 0 -%}
+          {{ 'pawco.shipping.remaining_html' | t: amount: remaining_money }}
+        {%- else -%}
+          {{ 'pawco.shipping.unlocked_html' | t }}
+        {%- endif -%}
+      </p>
+      <div
+        class="pc-shipping__bar"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ percent }}"
+        aria-label="{{ 'pawco.shipping.progress_label' | t }}"
+      >
+        <span style="width: {{ percent }}%;"></span>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "pawco-legal",
+      "blocks": {
+        "s1": {
+          "type": "text",
+          "settings": {
+            "heading": "Angaben gemäß § 5 DDG",
+            "text": "<p>[PLATZHALTER: Vollständiger Firmenname inkl. Rechtsform]<br>[PLATZHALTER: Straße und Hausnummer]<br>[PLATZHALTER: PLZ und Ort]<br>Deutschland</p>"
+          }
+        },
+        "s2": {
+          "type": "text",
+          "settings": {
+            "heading": "Vertreten durch",
+            "text": "<p>[PLATZHALTER: Name der vertretungsberechtigten Person(en), z. B. Geschäftsführer:in]</p>"
+          }
+        },
+        "s3": {
+          "type": "text",
+          "settings": {
+            "heading": "Kontakt",
+            "text": "<p>Telefon: [PLATZHALTER: Telefonnummer]<br>E-Mail: [PLATZHALTER: E-Mail-Adresse]</p>"
+          }
+        },
+        "s4": {
+          "type": "text",
+          "settings": {
+            "heading": "Registereintrag",
+            "text": "<p>Registergericht: [PLATZHALTER: Amtsgericht]<br>Registernummer: [PLATZHALTER: HRB/HRA-Nummer] – entfällt bei Einzelunternehmen ohne Eintragung.</p>"
+          }
+        },
+        "s5": {
+          "type": "text",
+          "settings": {
+            "heading": "Umsatzsteuer-ID",
+            "text": "<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [PLATZHALTER: DE123456789]</p>"
+          }
+        },
+        "s6": {
+          "type": "text",
+          "settings": {
+            "heading": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+            "text": "<p>[PLATZHALTER: Name, Anschrift]</p>"
+          }
+        },
+        "s7": {
+          "type": "text",
+          "settings": {
+            "heading": "Verbraucherstreitbeilegung",
+            "text": "<p>[PLATZHALTER: Angabe nach § 36 VSBG, ob du bereit oder verpflichtet bist, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "settings": {
+        "title": "",
+        "updated": "",
+        "policy": "none",
+        "use_page_content": true,
+        "show_editor_hint": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

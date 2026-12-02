@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "main": {
+      "type": "pawco-legal",
+      "blocks": {
+        "s1": {
+          "type": "text",
+          "settings": {
+            "heading": "Hinweis",
+            "text": "<p>[PLATZHALTER: Füge hier deine aktuelle Widerrufsbelehrung inkl. Muster-Widerrufsformular ein oder pflege sie unter Einstellungen → Richtlinien → Rückerstattungsrichtlinie. Bitte prüfen lassen, ob dein Shop die seit 19.06.2026 geltenden Vorgaben zur elektronischen Widerrufsfunktion erfüllt.]</p>"
+          }
+        },
+        "s2": {
+          "type": "text",
+          "settings": {
+            "heading": "Widerrufsrecht",
+            "text": "<p>[PLATZHALTER: Text der Widerrufsbelehrung]</p>"
+          }
+        },
+        "s3": {
+          "type": "text",
+          "settings": {
+            "heading": "Folgen des Widerrufs",
+            "text": "<p>[PLATZHALTER]</p>"
+          }
+        },
+        "s4": {
+          "type": "text",
+          "settings": {
+            "heading": "Muster-Widerrufsformular",
+            "text": "<p>[PLATZHALTER: Muster-Widerrufsformular mit deinem Firmennamen und deiner Anschrift]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "title": "",
+        "updated": "Stand: [PLATZHALTER: TT.MM.JJJJ]",
+        "policy": "refund",
+        "use_page_content": true,
+        "show_editor_hint": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

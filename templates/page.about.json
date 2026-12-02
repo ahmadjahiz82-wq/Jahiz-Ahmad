@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "hero": {
+      "type": "pawco-hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "layout": "split",
+        "image_badge": "",
+        "kicker": "Über PAW & CO.",
+        "heading": "Von Hundemenschen",
+        "heading_accent": "für Hundemenschen.",
+        "text": "<p>[PLATZHALTER: Ein bis zwei Sätze, wer ihr seid und was euch antreibt.]</p>",
+        "button_1_label": "Zum Shop",
+        "button_1_link": "",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 32,
+        "padding_bottom": 56
+      }
+    },
+    "story": {
+      "type": "pawco-brand-story",
+      "settings": {
+        "image_position": "right",
+        "kicker": "",
+        "button_label": "",
+        "color_scheme": "scheme-3",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "values": {
+      "type": "pawco-trust-bar",
+      "blocks": {
+        "v1": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Sicherheit zuerst",
+            "text": "[PLATZHALTER: Wie ihr Materialien auswählt]"
+          }
+        },
+        "v2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Langlebig gedacht",
+            "text": "[PLATZHALTER: Euer Qualitätsanspruch]"
+          }
+        },
+        "v3": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "title": "Mit Liebe getestet",
+            "text": "[PLATZHALTER: Wer eure Produkte testet]"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "heading": "Wofür wir stehen",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "compare": {
+      "type": "pawco-comparison",
+      "blocks": {
+        "k1": {
+          "type": "row",
+          "settings": {
+            "feature": "Langlebige, ausgewählte Materialien",
+            "us": "yes",
+            "them": "partial"
+          }
+        },
+        "k2": {
+          "type": "row",
+          "settings": {
+            "feature": "Größenberatung passend zu deinem Hund",
+            "us": "yes",
+            "them": "no"
+          }
+        },
+        "k3": {
+          "type": "row",
+          "settings": {
+            "feature": "Kostenloser Versand ohne Mindestbestellwert",
+            "us": "yes",
+            "them": "no"
+          }
+        },
+        "k4": {
+          "type": "row",
+          "settings": {
+            "feature": "Durchdachtes Design für Alltag & Spiel",
+            "us": "yes",
+            "them": "partial"
+          }
+        },
+        "k5": {
+          "type": "row",
+          "settings": {
+            "feature": "Persönlicher Kundenservice",
+            "us": "yes",
+            "them": "no"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "values",
+    "compare"
+  ]
+}

@@ -1,0 +1,125 @@
+<section
+  class="pc-compare color-{{ section.settings.color_scheme }} gradient"
+  style="--pc-pt: {{ section.settings.padding_top }}px; --pc-pb: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="PcCompareHeading-{{ section.id }}"
+>
+  <div class="page-width pc-compare__layout">
+    <div class="pc-compare__intro">
+      <h2 id="PcCompareHeading-{{ section.id }}" class="pc-section-heading pc-section-heading--xl">
+        {{ section.settings.heading | escape }}
+      </h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="pc-section-sub">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button button--primary">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="pc-compare__table-wrap color-scheme-2">
+      <table class="pc-compare__table">
+        <caption class="visually-hidden">{{ section.settings.heading | escape }}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">{{ 'pawco.compare.feature' | t }}</span></th>
+            <th scope="col" class="pc-compare__us">
+              <span class="pc-compare__brand">
+                {%- render 'pawco-icon', icon: 'paw' -%}
+                {{- section.settings.us_label | escape -}}
+              </span>
+            </th>
+            <th scope="col" class="pc-compare__them">{{ section.settings.them_label | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.feature | escape }}</th>
+              {%- assign values = block.settings.us | append: ',' | append: block.settings.them | split: ',' -%}
+              {%- for value in values -%}
+                <td class="{% if forloop.first %}pc-compare__us{% else %}pc-compare__them{% endif %}">
+                  {%- case value -%}
+                    {%- when 'yes' -%}
+                      <span class="pc-compare__mark pc-compare__mark--yes">{% render 'pawco-icon', icon: 'check' %}</span>
+                      <span class="visually-hidden">{{ 'pawco.compare.yes' | t }}</span>
+                    {%- when 'partial' -%}
+                      <span class="pc-compare__mark pc-compare__mark--partial" aria-hidden="true">~</span>
+                      <span class="visually-hidden">{{ 'pawco.compare.partial' | t }}</span>
+                    {%- else -%}
+                      <span class="pc-compare__mark pc-compare__mark--no">{% render 'pawco-icon', icon: 'cross' %}</span>
+                      <span class="visually-hidden">{{ 'pawco.compare.no' | t }}</span>
+                  {%- endcase -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PAW & CO. Vergleich",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Warum PAW & CO. statt Standard-Tierbedarf?" },
+    { "type": "text", "id": "subheading", "label": "Unterzeile", "default": "Weil dein Hund kein Durchschnitt ist – und sein Zubehör auch nicht sein sollte." },
+    { "type": "text", "id": "us_label", "label": "Spalte 1 (wir)", "default": "PAW & CO." },
+    { "type": "text", "id": "them_label", "label": "Spalte 2 (andere)", "default": "Standard-Tierbedarf" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Jetzt den Unterschied erleben" },
+    { "type": "url", "id": "button_link", "label": "Button-Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-3" },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Vergleichszeile",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Merkmal", "default": "Langlebige, ausgewählte Materialien" },
+        {
+          "type": "select",
+          "id": "us",
+          "label": "PAW & CO.",
+          "options": [
+            { "value": "yes", "label": "Ja" },
+            { "value": "partial", "label": "Teilweise" },
+            { "value": "no", "label": "Nein" }
+          ],
+          "default": "yes"
+        },
+        {
+          "type": "select",
+          "id": "them",
+          "label": "Standard",
+          "options": [
+            { "value": "yes", "label": "Ja" },
+            { "value": "partial", "label": "Teilweise" },
+            { "value": "no", "label": "Nein" }
+          ],
+          "default": "no"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAW & CO. Vergleich",
+      "blocks": [
+        { "type": "row", "settings": { "feature": "Langlebige, ausgewählte Materialien", "us": "yes", "them": "partial" } },
+        { "type": "row", "settings": { "feature": "Größenberatung passend zu deinem Hund", "us": "yes", "them": "no" } },
+        { "type": "row", "settings": { "feature": "Kostenloser Versand ohne Mindestbestellwert", "us": "yes", "them": "no" } },
+        { "type": "row", "settings": { "feature": "Durchdachtes Design für Alltag & Spiel", "us": "yes", "them": "partial" } },
+        { "type": "row", "settings": { "feature": "Persönlicher Kundenservice", "us": "yes", "them": "no" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

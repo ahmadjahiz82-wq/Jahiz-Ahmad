@@ -1,0 +1,89 @@
+<section
+  class="pc-story pc-story--image-{{ section.settings.image_position }} color-{{ section.settings.color_scheme }} gradient"
+  style="--pc-pt: {{ section.settings.padding_top }}px; --pc-pb: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="PcStoryHeading-{{ section.id }}"
+>
+  <div class="page-width pc-story__grid">
+    <div class="pc-story__media{% if section.settings.image == blank %} pc-story__media--empty{% endif %}">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            class: 'pc-story__image',
+            loading: 'lazy',
+            sizes: '(min-width: 990px) 45vw, 100vw',
+            widths: '600, 900, 1200, 1600',
+            alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        <span class="pc-story__placeholder" aria-hidden="true">{% render 'pawco-icon', icon: 'heart' %}</span>
+      {%- endif -%}
+      {%- if section.settings.image_caption != blank -%}
+        <p class="pc-story__caption">{{ section.settings.image_caption | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="pc-story__copy">
+      {%- if section.settings.kicker != blank -%}
+        <p class="pc-hero__kicker">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      <h2 id="PcStoryHeading-{{ section.id }}" class="pc-section-heading pc-section-heading--xl">
+        {{ section.settings.heading | escape }}
+      </h2>
+      <div class="pc-story__text rte">{{ section.settings.text }}</div>
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="pc-story__quote">
+          {% render 'pawco-icon', icon: 'quote' %}
+          <p>{{ section.settings.quote | escape }}</p>
+          {%- if section.settings.signature != blank -%}
+            <footer>{{ section.settings.signature | escape }}</footer>
+          {%- endif -%}
+        </blockquote>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '/pages/ueber-uns' }}" class="button button--secondary">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PAW & CO. Marken-Story",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild", "info": "Am besten ein persönliches Foto von dir und deinem Hund." },
+    { "type": "text", "id": "image_caption", "label": "Bildunterschrift", "default": "[PLATZHALTER: Name deines Hundes], unser Chef-Tester" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Bildposition",
+      "options": [
+        { "value": "left", "label": "Links" },
+        { "value": "right", "label": "Rechts" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "kicker", "label": "Kleine Zeile", "default": "Unsere Geschichte" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Warum wir PAW & CO. gegründet haben" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Alles begann mit [PLATZHALTER: Name deines Hundes] – und einem Kauspielzeug, das nach zwei Tagen in Einzelteilen auf dem Wohnzimmerboden lag. Wir wollten Zubehör, das hält, was es verspricht, und trotzdem schön genug ist, um es gern zu benutzen.</p><p>Deshalb wählen wir jedes Produkt so aus, als wäre es für unseren eigenen Hund: robuste Materialien, durchdachte Details und ein Design, das in euren Alltag passt. [PLATZHALTER: Ergänze hier deine persönliche Geschichte.]</p>"
+    },
+    { "type": "text", "id": "quote", "label": "Zitat", "default": "Wir verkaufen nur, was wir unserem eigenen Hund geben würden." },
+    { "type": "text", "id": "signature", "label": "Unterschrift", "default": "[PLATZHALTER: Dein Name], Gründer:in von PAW & CO." },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Mehr über uns" },
+    { "type": "url", "id": "button_link", "label": "Button-Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "PAW & CO. Marken-Story" }]
+}
+{% endschema %}
