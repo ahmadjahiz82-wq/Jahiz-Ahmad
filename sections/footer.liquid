@@ -169,9 +169,9 @@
             <div class="footer-block__newsletter">
               {%- if section.settings.newsletter_heading != blank -%}
                 <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
-              {%- endif -%}
-              {%- if settings.pawco_newsletter_offer != blank -%}
-                <p class="pc-newsletter-offer">{{ settings.pawco_newsletter_offer | escape }}</p>
+                {%- endif -%}
+                {%- if settings.pawco_newsletter_offer != blank -%}
+                  <p class="pc-newsletter-offer">{{ settings.pawco_newsletter_offer | escape }}</p>
               {%- endif -%}
               {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
