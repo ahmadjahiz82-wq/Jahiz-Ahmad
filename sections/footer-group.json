@@ -15,13 +15,20 @@
           "type": "link_list",
           "settings": {
             "heading": "Shop",
-            "menu": "main-menu"
+            "menu": "footer-shop"
           }
         },
         "service": {
           "type": "link_list",
           "settings": {
-            "heading": "Service & Rechtliches",
+            "heading": "Service",
+            "menu": "footer-service"
+          }
+        },
+        "legal": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Rechtliches",
             "menu": "footer"
           }
         },
@@ -29,7 +36,7 @@
           "type": "text",
           "settings": {
             "heading": "Kontakt",
-            "subtext": "<p>[PLATZHALTER: E-Mail-Adresse]<br/>[PLATZHALTER: Erreichbarkeit, z. B. Mo–Fr 9–17 Uhr]</p>"
+            "subtext": "<p>Fragen zu Produkt oder Bestellung? <a href=\"/pages/contact\">Schreib uns</a> – wir antworten in der Regel innerhalb von 24 Stunden.</p>"
           }
         }
       },
@@ -37,6 +44,7 @@
         "brand",
         "shop",
         "service",
+        "legal",
         "contact"
       ],
       "settings": {

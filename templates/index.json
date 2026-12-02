@@ -92,7 +92,7 @@
         "c1": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "bestseller",
             "title": "Bestseller",
             "caption": "Die Lieblinge unserer Community",
             "icon": "star"
@@ -101,7 +101,7 @@
         "c2": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "spielzeug",
             "title": "Spielzeug",
             "caption": "Kauen, zerren, apportieren",
             "icon": "bone",
@@ -111,7 +111,7 @@
         "c3": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "leinen-geschirre",
             "title": "Leinen & Geschirre",
             "caption": "Sicher unterwegs",
             "icon": "paw"
@@ -120,7 +120,7 @@
         "c4": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "neuheiten",
             "title": "Neuheiten",
             "caption": "Frisch eingetroffen",
             "icon": "sparkle"
@@ -149,7 +149,7 @@
       "settings": {
         "heading": "Unsere Bestseller",
         "subheading": "Von unserer Community am häufigsten gewählt.",
-        "collection": "",
+        "collection": "bestseller",
         "products_to_show": 8,
         "view_all_label": "Alle Bestseller",
         "image_ratio": "square",
@@ -171,7 +171,7 @@
             "chew": "soft",
             "title": "Sanfte Spielgefährten",
             "text": "Weiche, aber langlebige Spielzeuge in Größe [größe] – ideal für Hunde, die lieber tragen und kuscheln als zerlegen.",
-            "collection": "",
+            "collection": "spielzeug",
             "button_label": "Sanfte Spielzeuge ansehen"
           }
         },
@@ -182,7 +182,7 @@
             "chew": "normal",
             "title": "Unsere Allrounder",
             "text": "Robuste Kau-, Zerr- und Wurfspielzeuge in Größe [größe] für den täglichen Spielspaß.",
-            "collection": "",
+            "collection": "spielzeug",
             "button_label": "Allrounder ansehen"
           }
         },
@@ -193,7 +193,7 @@
             "chew": "power",
             "title": "Für echte Power-Kauer",
             "text": "Unsere widerstandsfähigsten Kauspielzeuge in Größe [größe]. Tipp: Im Zweifel lieber eine Nummer größer wählen.",
-            "collection": "",
+            "collection": "spielzeug",
             "button_label": "Robuste Kauspielzeuge ansehen"
           }
         },
@@ -204,7 +204,7 @@
             "chew": "any",
             "title": "Unsere Empfehlung",
             "text": "Stöbere durch unsere Spielzeuge in Größe [größe].",
-            "collection": "",
+            "collection": "spielzeug",
             "button_label": "Alle Spielzeuge ansehen"
           }
         }
@@ -227,7 +227,11 @@
         "image_position": "left",
         "color_scheme": "scheme-1",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "text": "<p>Wir kennen das: ein neues Lieblingsspielzeug – und zwei Tage später liegt es in Einzelteilen auf dem Wohnzimmerboden. Wir wollten Zubehör, das hält, was es verspricht, und trotzdem schön genug ist, um es gern zu benutzen.</p><p>Deshalb wählen wir jedes Produkt so aus, als wäre es für unseren eigenen Hund: robuste Materialien, durchdachte Details und ein Design, das in euren Alltag passt.</p>",
+        "image_caption": "",
+        "signature": "Das Team von PAW & CO.",
+        "button_link": "/pages/ueber-uns"
       }
     },
     "compare": {
@@ -310,7 +314,7 @@
           "type": "question",
           "settings": {
             "question": "Was kostet der Versand?",
-            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. [PLATZHALTER: Lieferzeit, z. B. 1–3 Werktage innerhalb Deutschlands]</p>"
+            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. Alle Details zur Lieferung findest du in unseren <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
         "q3": {
@@ -324,28 +328,28 @@
           "type": "question",
           "settings": {
             "question": "Aus welchen Materialien bestehen eure Produkte?",
-            "answer": "<p>[PLATZHALTER: Materialangaben je Produktlinie]. Alle Details findest du auf der jeweiligen Produktseite unter „Material & Sicherheit“.</p>"
+            "answer": "<p>Die Materialangaben findest du auf jeder Produktseite im Bereich „Material & Sicherheit“.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "Wie reinige ich Spielzeug und Leinen?",
-            "answer": "<p>[PLATZHALTER: Pflegehinweise, z. B. mit warmem Wasser und milder Seife reinigen und an der Luft trocknen lassen].</p>"
+            "answer": "<p>Pflegehinweise findest du auf der jeweiligen Produktseite. Generell gilt: Spielzeug und Leinen regelmäßig reinigen und dabei auf Beschädigungen prüfen.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Kann ich meine Bestellung zurückgeben?",
-            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserer Widerrufsbelehrung.</p>"
+            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserem <a href=\"/pages/widerrufsrecht\">Widerrufsrecht</a>.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
             "question": "Welche Zahlungsarten bietet ihr an?",
-            "answer": "<p>[PLATZHALTER: z. B. PayPal, Kreditkarte, Klarna, Apple Pay – je nach Einstellung in deinem Shop].</p>"
+            "answer": "<p>Alle verfügbaren Zahlungsarten siehst du im Checkout – zum Beispiel PayPal, Klarna, Apple Pay, Google Pay und Kreditkarte.</p>"
           }
         }
       },

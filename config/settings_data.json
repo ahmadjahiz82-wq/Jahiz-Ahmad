@@ -173,7 +173,7 @@
     "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
-    "cart_drawer_collection": "",
+    "cart_drawer_collection": "bestseller",
     "cart_color_scheme": "scheme-1",
     "sections": {
       "main-password-header": {
@@ -201,7 +201,8 @@
     "pawco_bestseller_label": "Bestseller",
     "pawco_new_tag": "neu",
     "pawco_new_label": "Neu",
-    "pawco_sale_percent": true
+    "pawco_sale_percent": true,
+    "pawco_upsell_collection": "bestseller"
   },
   "presets": {
     "PAW & CO.": {
@@ -378,7 +379,7 @@
       "cart_type": "drawer",
       "show_vendor": false,
       "show_cart_note": false,
-      "cart_drawer_collection": "",
+      "cart_drawer_collection": "bestseller",
       "cart_color_scheme": "scheme-1",
       "sections": {
         "main-password-header": {
@@ -406,7 +407,8 @@
       "pawco_bestseller_label": "Bestseller",
       "pawco_new_tag": "neu",
       "pawco_new_label": "Neu",
-      "pawco_sale_percent": true
+      "pawco_sale_percent": true,
+      "pawco_upsell_collection": "bestseller"
     }
   }
 }

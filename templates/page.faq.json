@@ -14,7 +14,7 @@
           "type": "question",
           "settings": {
             "question": "Was kostet der Versand?",
-            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. [PLATZHALTER: Lieferzeit, z. B. 1–3 Werktage innerhalb Deutschlands]</p>"
+            "answer": "<p>Nichts. Der Versand ist bei uns immer kostenlos – ohne Mindestbestellwert. Alle Details zur Lieferung findest du in unseren <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
         "q3": {
@@ -28,28 +28,28 @@
           "type": "question",
           "settings": {
             "question": "Aus welchen Materialien bestehen eure Produkte?",
-            "answer": "<p>[PLATZHALTER: Materialangaben je Produktlinie]. Alle Details findest du auf der jeweiligen Produktseite unter „Material & Sicherheit“.</p>"
+            "answer": "<p>Die Materialangaben findest du auf jeder Produktseite im Bereich „Material & Sicherheit“.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "Wie reinige ich Spielzeug und Leinen?",
-            "answer": "<p>[PLATZHALTER: Pflegehinweise, z. B. mit warmem Wasser und milder Seife reinigen und an der Luft trocknen lassen].</p>"
+            "answer": "<p>Pflegehinweise findest du auf der jeweiligen Produktseite. Generell gilt: Spielzeug und Leinen regelmäßig reinigen und dabei auf Beschädigungen prüfen.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Kann ich meine Bestellung zurückgeben?",
-            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserer Widerrufsbelehrung.</p>"
+            "answer": "<p>Ja. Alle Details zu Fristen und Ablauf findest du in unserem <a href=\"/pages/widerrufsrecht\">Widerrufsrecht</a>.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
             "question": "Welche Zahlungsarten bietet ihr an?",
-            "answer": "<p>[PLATZHALTER: z. B. PayPal, Kreditkarte, Klarna, Apple Pay – je nach Einstellung in deinem Shop].</p>"
+            "answer": "<p>Alle verfügbaren Zahlungsarten siehst du im Checkout – zum Beispiel PayPal, Klarna, Apple Pay, Google Pay und Kreditkarte.</p>"
           }
         }
       },

@@ -2,91 +2,18 @@
   "sections": {
     "main": {
       "type": "pawco-legal",
-      "blocks": {
-        "s1": {
-          "type": "text",
-          "settings": {
-            "heading": "Hinweis",
-            "text": "<p>[PLATZHALTER: Füge hier deine AGB ein oder pflege sie unter Einstellungen → Richtlinien → Nutzungsbedingungen.]</p>"
-          }
-        },
-        "s2": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 1 Geltungsbereich",
-            "text": "<p>[PLATZHALTER]</p>"
-          }
-        },
-        "s3": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 2 Vertragspartner und Vertragsschluss",
-            "text": "<p>[PLATZHALTER: Firmenname, Bestellablauf]</p>"
-          }
-        },
-        "s4": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 3 Preise und Versandkosten",
-            "text": "<p>Alle Preise enthalten die gesetzliche Mehrwertsteuer. Der Versand ist kostenlos – ohne Mindestbestellwert. [PLATZHALTER: Liefergebiet]</p>"
-          }
-        },
-        "s5": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 4 Zahlung",
-            "text": "<p>[PLATZHALTER: Zahlungsarten]</p>"
-          }
-        },
-        "s6": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 5 Lieferung",
-            "text": "<p>[PLATZHALTER: Lieferzeiten]</p>"
-          }
-        },
-        "s7": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 6 Eigentumsvorbehalt",
-            "text": "<p>[PLATZHALTER]</p>"
-          }
-        },
-        "s8": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 7 Gewährleistung",
-            "text": "<p>[PLATZHALTER: Es gilt das gesetzliche Mängelhaftungsrecht.]</p>"
-          }
-        },
-        "s9": {
-          "type": "text",
-          "settings": {
-            "heading": "§ 8 Streitbeilegung",
-            "text": "<p>[PLATZHALTER]</p>"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "title": "",
-        "updated": "Stand: [PLATZHALTER: TT.MM.JJJJ]",
-        "policy": "terms",
+        "updated": "",
+        "policy": "none",
         "use_page_content": true,
-        "show_editor_hint": true,
+        "show_editor_hint": false,
         "color_scheme": "scheme-1",
         "padding_top": 56,
-        "padding_bottom": 88
+        "padding_bottom": 88,
+        "show_title": false
       }
     }
   },

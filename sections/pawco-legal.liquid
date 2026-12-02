@@ -14,12 +14,12 @@
 <section
   class="pc-legal color-{{ section.settings.color_scheme }} gradient"
   style="--pc-pt: {{ section.settings.padding_top }}px; --pc-pb: {{ section.settings.padding_bottom }}px;"
-  aria-labelledby="PcLegalHeading-{{ section.id }}"
+  aria-label="{{ section.settings.title | default: page.title | escape }}"
 >
   <div class="page-width page-width--narrow">
-    <h1 id="PcLegalHeading-{{ section.id }}" class="pc-legal__title">
-      {{ section.settings.title | default: page.title | escape }}
-    </h1>
+    {%- if section.settings.show_title -%}
+      <h1 class="pc-legal__title">{{ section.settings.title | default: page.title | escape }}</h1>
+    {%- endif -%}
     {%- if section.settings.updated != blank -%}
       <p class="pc-legal__updated">{{ section.settings.updated | escape }}</p>
     {%- endif -%}
@@ -58,6 +58,7 @@
       "type": "paragraph",
       "content": "Struktur für Pflichtseiten. Alle [PLATZHALTER] müssen ersetzt werden. Rechtstexte bitte von einem Anwalt oder einem Rechtstext-Anbieter übernehmen – diese Vorlage ist keine Rechtsberatung."
     },
+    { "type": "checkbox", "id": "show_title", "label": "Überschrift anzeigen", "info": "Ausschalten, wenn der Seiteninhalt schon eine eigene Überschrift enthält.", "default": true },
     { "type": "text", "id": "title", "label": "Überschrift", "info": "Leer = Seitentitel" },
     { "type": "text", "id": "updated", "label": "Stand", "default": "Stand: [PLATZHALTER: TT.MM.JJJJ]" },
     {

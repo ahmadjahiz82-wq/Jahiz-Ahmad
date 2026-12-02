@@ -2,75 +2,18 @@
   "sections": {
     "main": {
       "type": "pawco-legal",
-      "blocks": {
-        "s1": {
-          "type": "text",
-          "settings": {
-            "heading": "Hinweis",
-            "text": "<p>[PLATZHALTER: Füge hier deine vollständige Datenschutzerklärung ein – idealerweise aus einem Rechtstext-Generator oder vom Anwalt. Alternativ pflegst du sie unter Einstellungen → Richtlinien → Datenschutzerklärung; sie wird dann oben automatisch angezeigt.]</p>"
-          }
-        },
-        "s2": {
-          "type": "text",
-          "settings": {
-            "heading": "1. Verantwortliche Stelle",
-            "text": "<p>[PLATZHALTER: Firmenname, Anschrift, E-Mail]</p>"
-          }
-        },
-        "s3": {
-          "type": "text",
-          "settings": {
-            "heading": "2. Hosting und Shopsystem",
-            "text": "<p>[PLATZHALTER: Angaben zu Shopify als Hosting- und Shopsystem-Anbieter]</p>"
-          }
-        },
-        "s4": {
-          "type": "text",
-          "settings": {
-            "heading": "3. Zahlungsdienstleister",
-            "text": "<p>[PLATZHALTER: z. B. Shopify Payments, PayPal, Klarna]</p>"
-          }
-        },
-        "s5": {
-          "type": "text",
-          "settings": {
-            "heading": "4. Cookies und Einwilligung",
-            "text": "<p>[PLATZHALTER: Cookie-Banner / Consent-Management]</p>"
-          }
-        },
-        "s6": {
-          "type": "text",
-          "settings": {
-            "heading": "5. Newsletter",
-            "text": "<p>[PLATZHALTER: Double-Opt-in, Versanddienst, Abmeldung]</p>"
-          }
-        },
-        "s7": {
-          "type": "text",
-          "settings": {
-            "heading": "6. Deine Rechte",
-            "text": "<p>[PLATZHALTER: Auskunft, Berichtigung, Löschung, Widerspruch, Beschwerderecht]</p>"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "title": "",
-        "updated": "Stand: [PLATZHALTER: TT.MM.JJJJ]",
-        "policy": "privacy",
+        "updated": "",
+        "policy": "none",
         "use_page_content": true,
-        "show_editor_hint": true,
+        "show_editor_hint": false,
         "color_scheme": "scheme-1",
         "padding_top": 56,
-        "padding_bottom": 88
+        "padding_bottom": 88,
+        "show_title": false
       }
     }
   },

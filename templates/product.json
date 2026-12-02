@@ -66,7 +66,7 @@
             "pawco_show_description": false,
             "heading": "Material & Sicherheit",
             "icon": "check_mark",
-            "content": "<p>[PLATZHALTER: Material, Prüfungen und Sicherheitshinweise. Tipp: Verknüpfe dieses Feld im Theme-Editor mit einem Produkt-Metafeld, z. B. „custom.material“, damit jedes Produkt eigene Angaben bekommt.]</p>",
+            "content": "{{ product.metafields.custom.material | metafield_tag }}",
             "page": ""
           }
         },
@@ -76,7 +76,7 @@
             "pawco_show_description": false,
             "heading": "Pflegehinweise",
             "icon": "leaf",
-            "content": "<p>[PLATZHALTER: Pflegehinweise – z. B. mit warmem Wasser und milder Seife reinigen, an der Luft trocknen lassen. Regelmäßig auf Beschädigungen prüfen.]</p>",
+            "content": "{{ product.metafields.custom.pflege | metafield_tag }}",
             "page": ""
           }
         },
@@ -86,7 +86,7 @@
             "pawco_show_description": false,
             "heading": "Versand & Rückgabe",
             "icon": "truck",
-            "content": "<p><strong>Kostenloser Versand</strong> – immer, ohne Mindestbestellwert. [PLATZHALTER: Lieferzeit, z. B. 1–3 Werktage innerhalb Deutschlands.]</p><p>Informationen zu Rückgabe und Widerruf findest du in unserer Widerrufsbelehrung.</p>",
+            "content": "<p><strong>Kostenloser Versand</strong> – immer, ohne Mindestbestellwert. Alle Details zur Lieferung findest du in unseren <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p><p>Informationen zu Rückgabe und Widerruf findest du in unserem <a href=\"/pages/widerrufsrecht\">Widerrufsrecht</a>.</p>",
             "page": ""
           }
         }

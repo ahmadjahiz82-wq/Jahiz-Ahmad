@@ -10,7 +10,7 @@
         "kicker": "Über PAW & CO.",
         "heading": "Von Hundemenschen",
         "heading_accent": "für Hundemenschen.",
-        "text": "<p>[PLATZHALTER: Ein bis zwei Sätze, wer ihr seid und was euch antreibt.]</p>",
+        "text": "<p>Wir finden, dass Hunde Zubehör verdienen, das genauso durchdacht ist wie das, was wir für uns selbst kaufen – robust, sicher im Alltag und schön anzusehen.</p>",
         "button_1_label": "Zum Shop",
         "button_1_link": "",
         "button_2_label": "",
@@ -28,7 +28,10 @@
         "button_label": "",
         "color_scheme": "scheme-3",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "text": "<p>Wir kennen das: ein neues Lieblingsspielzeug – und zwei Tage später liegt es in Einzelteilen auf dem Wohnzimmerboden. Wir wollten Zubehör, das hält, was es verspricht, und trotzdem schön genug ist, um es gern zu benutzen.</p><p>Deshalb wählen wir jedes Produkt so aus, als wäre es für unseren eigenen Hund: robuste Materialien, durchdachte Details und ein Design, das in euren Alltag passt.</p>",
+        "image_caption": "",
+        "signature": "Das Team von PAW & CO."
       }
     },
     "values": {
@@ -39,7 +42,7 @@
           "settings": {
             "icon": "shield",
             "title": "Sicherheit zuerst",
-            "text": "[PLATZHALTER: Wie ihr Materialien auswählt]"
+            "text": "Robuste Materialien, sorgfältig ausgewählt"
           }
         },
         "v2": {
@@ -47,15 +50,15 @@
           "settings": {
             "icon": "leaf",
             "title": "Langlebig gedacht",
-            "text": "[PLATZHALTER: Euer Qualitätsanspruch]"
+            "text": "Lieber einmal richtig als dreimal neu"
           }
         },
         "v3": {
           "type": "item",
           "settings": {
             "icon": "heart",
-            "title": "Mit Liebe getestet",
-            "text": "[PLATZHALTER: Wer eure Produkte testet]"
+            "title": "Mit Liebe ausgewählt",
+            "text": "Von Hundemenschen für Hundemenschen"
           }
         }
       },
