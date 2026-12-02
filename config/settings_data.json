@@ -204,9 +204,9 @@
     "pawco_sale_percent": true,
     "pawco_upsell_collection": "bestseller",
     "pawco_newsletter_offer": "Abonniere unseren Newsletter und erhalte 5 € Rabatt auf deine Bestellung ab 50 €.",
-    "pawco_newsletter_code": "",
+    "pawco_newsletter_code": "WILLKOMMEN5",
     "pawco_newsletter_code_label": "Dein Rabattcode:",
-    "pawco_newsletter_conditions": "Einmal einlösbar ab 50 € Bestellwert."
+    "pawco_newsletter_conditions": "Einmal einlösbar ab 50 € Bestellwert – bitte im Checkout dieselbe E-Mail-Adresse wie bei der Anmeldung verwenden."
   },
   "presets": {
     "PAW & CO.": {
@@ -414,9 +414,9 @@
       "pawco_sale_percent": true,
       "pawco_upsell_collection": "bestseller",
       "pawco_newsletter_offer": "Abonniere unseren Newsletter und erhalte 5 € Rabatt auf deine Bestellung ab 50 €.",
-      "pawco_newsletter_code": "",
+      "pawco_newsletter_code": "WILLKOMMEN5",
       "pawco_newsletter_code_label": "Dein Rabattcode:",
-      "pawco_newsletter_conditions": "Einmal einlösbar ab 50 € Bestellwert."
+      "pawco_newsletter_conditions": "Einmal einlösbar ab 50 € Bestellwert – bitte im Checkout dieselbe E-Mail-Adresse wie bei der Anmeldung verwenden."
     }
   }
 }
