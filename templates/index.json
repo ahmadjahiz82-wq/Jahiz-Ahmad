@@ -106,8 +106,7 @@
             "collection": "spielzeug",
             "title": "Spielzeug",
             "caption": "Kauen, zerren, apportieren",
-            "icon": "bone",
-            "image": "shopify://shop_images/pawco-kauspielzeug-rot.png"
+            "icon": "bone"
           }
         },
         "c3": {

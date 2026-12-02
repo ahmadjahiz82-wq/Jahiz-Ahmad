@@ -5,57 +5,57 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FAF8F5",
+          "background": "#F3EEE6",
           "background_gradient": "",
-          "text": "#1A1A1A",
-          "button": "#D91E2A",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#1A1A1A",
-          "shadow": "#1A1A1A"
+          "text": "#1C1916",
+          "button": "#1C1916",
+          "button_label": "#F3EEE6",
+          "secondary_button_label": "#1C1916",
+          "shadow": "#1C1916"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#FFFFFF",
+          "background": "#FBF8F3",
           "background_gradient": "",
-          "text": "#1A1A1A",
-          "button": "#D91E2A",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#1A1A1A",
-          "shadow": "#1A1A1A"
+          "text": "#1C1916",
+          "button": "#1C1916",
+          "button_label": "#FBF8F3",
+          "secondary_button_label": "#1C1916",
+          "shadow": "#1C1916"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#ECE7E0",
+          "background": "#E8E0D3",
           "background_gradient": "",
-          "text": "#1A1A1A",
-          "button": "#1A1A1A",
-          "button_label": "#FAF8F5",
-          "secondary_button_label": "#1A1A1A",
-          "shadow": "#1A1A1A"
+          "text": "#1C1916",
+          "button": "#1C1916",
+          "button_label": "#F3EEE6",
+          "secondary_button_label": "#1C1916",
+          "shadow": "#1C1916"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#D91E2A",
+          "background": "#1A1714",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
-          "button_label": "#B5161F",
-          "secondary_button_label": "#FFFFFF",
-          "shadow": "#1A1A1A"
+          "text": "#F3EEE6",
+          "button": "#C9A86A",
+          "button_label": "#1A1714",
+          "secondary_button_label": "#F3EEE6",
+          "shadow": "#1C1916"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#1A1A1A",
+          "background": "#12100E",
           "background_gradient": "",
-          "text": "#FAF8F5",
-          "button": "#D91E2A",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#FAF8F5",
-          "shadow": "#1A1A1A"
+          "text": "#EDE6DA",
+          "button": "#C9A86A",
+          "button_label": "#12100E",
+          "secondary_button_label": "#EDE6DA",
+          "shadow": "#1C1916"
         }
       }
     },
@@ -191,9 +191,9 @@
     },
     "pawco_brand_name": "PAW & CO.",
     "pawco_wordmark_paw": true,
-    "pawco_accent": "#D91E2A",
-    "pawco_accent_hover": "#B5161F",
-    "pawco_surface_muted": "#ECE7E0",
+    "pawco_accent": "#866530",
+    "pawco_accent_hover": "#866530",
+    "pawco_surface_muted": "#E8E0D3",
     "pawco_shipping_mode": "always_free",
     "pawco_shipping_threshold": 49,
     "pawco_upsell_heading": "Passt perfekt dazu",
@@ -215,57 +215,57 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FAF8F5",
+            "background": "#F3EEE6",
             "background_gradient": "",
-            "text": "#1A1A1A",
-            "button": "#D91E2A",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#1A1A1A",
-            "shadow": "#1A1A1A"
+            "text": "#1C1916",
+            "button": "#1C1916",
+            "button_label": "#F3EEE6",
+            "secondary_button_label": "#1C1916",
+            "shadow": "#1C1916"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#FFFFFF",
+            "background": "#FBF8F3",
             "background_gradient": "",
-            "text": "#1A1A1A",
-            "button": "#D91E2A",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#1A1A1A",
-            "shadow": "#1A1A1A"
+            "text": "#1C1916",
+            "button": "#1C1916",
+            "button_label": "#FBF8F3",
+            "secondary_button_label": "#1C1916",
+            "shadow": "#1C1916"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#ECE7E0",
+            "background": "#E8E0D3",
             "background_gradient": "",
-            "text": "#1A1A1A",
-            "button": "#1A1A1A",
-            "button_label": "#FAF8F5",
-            "secondary_button_label": "#1A1A1A",
-            "shadow": "#1A1A1A"
+            "text": "#1C1916",
+            "button": "#1C1916",
+            "button_label": "#F3EEE6",
+            "secondary_button_label": "#1C1916",
+            "shadow": "#1C1916"
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#D91E2A",
+            "background": "#1A1714",
             "background_gradient": "",
-            "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#B5161F",
-            "secondary_button_label": "#FFFFFF",
-            "shadow": "#1A1A1A"
+            "text": "#F3EEE6",
+            "button": "#C9A86A",
+            "button_label": "#1A1714",
+            "secondary_button_label": "#F3EEE6",
+            "shadow": "#1C1916"
           }
         },
         "scheme-5": {
           "settings": {
-            "background": "#1A1A1A",
+            "background": "#12100E",
             "background_gradient": "",
-            "text": "#FAF8F5",
-            "button": "#D91E2A",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#FAF8F5",
-            "shadow": "#1A1A1A"
+            "text": "#EDE6DA",
+            "button": "#C9A86A",
+            "button_label": "#12100E",
+            "secondary_button_label": "#EDE6DA",
+            "shadow": "#1C1916"
           }
         }
       },
@@ -401,9 +401,9 @@
       },
       "pawco_brand_name": "PAW & CO.",
       "pawco_wordmark_paw": true,
-      "pawco_accent": "#D91E2A",
-      "pawco_accent_hover": "#B5161F",
-      "pawco_surface_muted": "#ECE7E0",
+      "pawco_accent": "#866530",
+      "pawco_accent_hover": "#866530",
+      "pawco_surface_muted": "#E8E0D3",
       "pawco_shipping_mode": "always_free",
       "pawco_shipping_threshold": 49,
       "pawco_upsell_heading": "Passt perfekt dazu",

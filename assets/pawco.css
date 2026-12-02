@@ -273,6 +273,10 @@ h1, h2, h3, h4, h5,
   display: block;
   font-style: italic;
   color: var(--pc-accent);
+  background: linear-gradient(100deg, #6f5322 0%, #9c7838 50%, #6f5322 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .pc-hero__text {
   max-width: 50ch;
@@ -418,6 +422,8 @@ h1, h2, h3, h4, h5,
 }
 .pc-hero--overlay .pc-hero__accent {
   color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
   text-decoration: underline;
   text-decoration-color: var(--pc-accent);
   text-decoration-thickness: 0.07em;
@@ -504,7 +510,7 @@ h1, h2, h3, h4, h5,
 .pc-trust-item--compact .pc-trust-item__icon {
   width: 3.6rem;
   height: 3.6rem;
-  background: rgba(217, 30, 42, 0.08);
+  background: rgba(134, 101, 48, 0.1);
   background: color-mix(in srgb, var(--pc-accent) 9%, transparent);
 }
 .pc-trust-item--compact .pc-trust-item__icon .pc-icon {
