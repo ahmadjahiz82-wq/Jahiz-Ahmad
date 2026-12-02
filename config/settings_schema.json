@@ -166,6 +166,39 @@
     ]
   },
   {
+    "name": "Newsletter-Angebot",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Text unter der Newsletter-Anmeldung im Footer. Der Rabattcode erscheint direkt nach der Anmeldung. Lege den Code vorher unter Rabatte an – mit denselben Bedingungen wie im Text."
+      },
+      {
+        "type": "text",
+        "id": "pawco_newsletter_offer",
+        "label": "Angebotstext",
+        "default": "Abonniere unseren Newsletter und erhalte 5 € Rabatt auf deine Bestellung ab 50 €."
+      },
+      {
+        "type": "text",
+        "id": "pawco_newsletter_code",
+        "label": "Rabattcode",
+        "info": "Leer = nach der Anmeldung wird kein Code angezeigt."
+      },
+      {
+        "type": "text",
+        "id": "pawco_newsletter_code_label",
+        "label": "Text vor dem Code",
+        "default": "Dein Rabattcode:"
+      },
+      {
+        "type": "text",
+        "id": "pawco_newsletter_conditions",
+        "label": "Bedingungen",
+        "default": "Einmal einlösbar ab 50 € Bestellwert."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.colors.name",
     "settings": [
       {

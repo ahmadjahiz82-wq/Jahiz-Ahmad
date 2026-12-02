@@ -170,6 +170,9 @@
               {%- if section.settings.newsletter_heading != blank -%}
                 <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
               {%- endif -%}
+              {%- if settings.pawco_newsletter_offer != blank -%}
+                <p class="pc-newsletter-offer">{{ settings.pawco_newsletter_offer | escape }}</p>
+              {%- endif -%}
               {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
                 <div class="newsletter-form__field-wrapper">
@@ -231,6 +234,15 @@
                     </span>
                     {{- 'newsletter.success' | t }}
                   </h3>
+                  {%- if settings.pawco_newsletter_code != blank -%}
+                    <div class="pc-newsletter-code" role="status">
+                      <span class="pc-newsletter-code__label">{{ settings.pawco_newsletter_code_label | escape }}</span>
+                      <strong class="pc-newsletter-code__value">{{ settings.pawco_newsletter_code | escape }}</strong>
+                      {%- if settings.pawco_newsletter_conditions != blank -%}
+                        <span class="pc-newsletter-code__note">{{ settings.pawco_newsletter_conditions | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
                 {%- endif -%}
               {%- endform -%}
             </div>
@@ -302,7 +314,6 @@
         <small class="copyright__content"
           >&copy; {{ 'now' | date: '%Y' }}, {{ settings.pawco_brand_name | default: shop.name | link_to: routes.root_url -}}
         </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
         {%- if section.settings.show_policy -%}
           <ul class="policies list-unstyled">
             {%- for policy in shop.policies -%}

@@ -36,7 +36,7 @@
           "type": "text",
           "settings": {
             "heading": "Kontakt",
-            "subtext": "<p>Fragen zu Produkt oder Bestellung? <a href=\"/pages/contact\">Schreib uns</a> – wir antworten in der Regel innerhalb von 24 Stunden.</p>"
+            "subtext": "<p>Schreib uns per E-Mail:<br><a href=\"mailto:ahmadjahiz82@gmail.com\">ahmadjahiz82@gmail.com</a></p><p>Wir antworten in der Regel innerhalb von 24 Stunden.</p>"
           }
         }
       },

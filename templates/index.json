@@ -23,7 +23,7 @@
       "settings": {
         "layout": "split",
         "image": "",
-        "image_badge": "Neu: Kauspielzeug für Power-Kauer",
+        "image_badge": "",
         "kicker": "Premium-Hundezubehör",
         "heading": "Für die, die immer",
         "heading_accent": "auf dich warten.",
@@ -34,7 +34,9 @@
         "button_2_link": "",
         "color_scheme": "scheme-1",
         "padding_top": 32,
-        "padding_bottom": 56
+        "padding_bottom": 56,
+        "logo_animation": true,
+        "logo_image": "shopify://shop_images/pawco-logo-gold.webp"
       }
     },
     "trust": {
@@ -291,15 +293,6 @@
         "padding_bottom": 88
       }
     },
-    "reviews": {
-      "type": "pawco-reviews",
-      "settings": {
-        "show_demo": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 88,
-        "padding_bottom": 56
-      }
-    },
     "faq": {
       "type": "pawco-faq",
       "blocks": {
@@ -377,7 +370,6 @@
     "advisor",
     "story",
     "compare",
-    "reviews",
     "faq"
   ]
 }

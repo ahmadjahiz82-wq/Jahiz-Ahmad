@@ -147,17 +147,6 @@
         "padding_bottom": 72
       }
     },
-    "reviews": {
-      "type": "pawco-reviews",
-      "settings": {
-        "heading": "Das sagen andere Hundemenschen",
-        "subheading": "",
-        "show_demo": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 72,
-        "padding_bottom": 40
-      }
-    },
     "trust": {
       "type": "pawco-trust-bar",
       "blocks": {
@@ -211,7 +200,6 @@
   "order": [
     "main",
     "trust",
-    "reviews",
     "related-products",
     "disclosures"
   ]
