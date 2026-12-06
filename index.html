@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PfotenPop Smart Ball</title>
+<meta name="description" content="PfotenPop – der bewegungsaktivierte Ball für gelangweilte Hunde. Kostenloser Versand, 30 Tage Geld-zurück.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, verspielt, direkt – wie eine Kassiererin, die selbst einen Hund hat.
+   IDEA: eine Spielzeugverpackung unter dem Weihnachtsbaum – Schleife, Preisschild, Siegel.
+   PICTURE: großer Plüschball mit Kulleraugen, der rollt, ein Hund jagt ihn, Bewegungslinien.
+   COLOUR and TYPE: Spielzeug-Rot dominant, Tannen-Dunkelgrün als Stütze, Gold als Akzent; Fredoka + Nunito Sans.
+   LAYOUT: Ankündigungsleiste, Hero als Bühne, dann Verkaufs-Reihenfolge: Problem, Funktion, Shop, Vergleich, Videos, Bewertungen, Garantie, FAQ. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf6,#10201a);--card:light-dark(#ffffff,#183229);--ink:light-dark(#1d1a19,#f6efe9);--mute:light-dark(#625a55,#b9c7c0);
+--red:#d7262f;--redd:#a91a22;--pine:light-dark(#0f3b2d,#0b2a20);--gold:#f6b81a;--line:light-dark(#eadfd6,#2a4a3e);--soft:light-dark(#fdeceb,#22392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 0 var(--redd);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--redd)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.btn.wide{width:100%}
+/* bar + header */
+.bar{background:var(--pine);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:9px 12px}
+.bar b{color:var(--gold)}.bar .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;max-width:1200px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font:700 24px Fredoka,sans-serif;text-decoration:none}.logo span{color:var(--red)}
+.links{display:flex;gap:20px;margin-left:auto;font-weight:700;font-size:15px}.links a{text-decoration:none}.links a:hover{color:var(--red)}
+.cartb{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.cartb i{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font:800 12px/20px sans-serif;min-width:20px;border-radius:10px;font-style:normal}
+@media(max-width:760px){.links{display:none}.cartb{margin-left:auto}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 20%,light-dark(#ffe9e2,#1d3a2f),var(--bg) 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stars{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:14px}
+.pill{display:inline-block;background:var(--soft);color:var(--red);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.ticks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-weight:600}
+.ticks li{display:flex;gap:10px;align-items:flex-start}.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.price .now{font:700 40px Fredoka,sans-serif;color:var(--red);white-space:nowrap}.price s{color:var(--mute);font-size:20px;white-space:nowrap}
+.save{background:var(--gold);color:#1d1a19;font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;font-weight:700;color:var(--mute)}
+.trust span{display:flex;align-items:center;gap:6px}.trust svg{width:20px;height:20px;color:var(--pine)}
+.stage{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.stage svg{width:100%;height:100%;display:block}
+.roll{animation:roll 3.2s ease-in-out infinite alternate;transform-origin:350px 405px;transform-box:view-box}
+@keyframes roll{from{transform:translateX(-22px) rotate(-8deg)}to{transform:translateX(22px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.roll{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.stage{max-height:420px;order:-1}}
+/* strip */
+.strip{background:var(--red);color:#fff;font:600 17px Fredoka,sans-serif;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 36px;padding:14px 16px;text-align:center}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card .ic{width:56px;height:56px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px;color:var(--red)}
+.card .ic svg{width:30px;height:30px}
+.num{font:700 15px Fredoka,sans-serif;color:#fff;background:var(--pine);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+/* shop */
+.shop{background:var(--pine);color:#fff}
+.shop .lead{color:#d5e5dd}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+.prod{background:#fff8f2;border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.prod svg{width:86%;height:86%}
+.tag{position:absolute;top:18px;left:18px;background:var(--red);color:#fff;font:700 15px Fredoka,sans-serif;padding:6px 14px;border-radius:999px}
+.opt h3{font-size:17px;margin:20px 0 10px;color:#fff}
+.covers{display:flex;flex-wrap:wrap;gap:10px}
+.covers label,.bund label{cursor:pointer}
+.covers input,.bund input{position:absolute;opacity:0;pointer-events:none}
+.covers span{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:2px solid #ffffff40;font-weight:700;font-size:15px}
+.covers i{width:26px;height:26px;border-radius:50%;border:2px solid #fff}
+.covers input:checked+span{border-color:var(--gold);background:#ffffff14}
+.bund{display:grid;gap:10px}
+.bund span{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:16px;border:2px solid #ffffff40;position:relative}
+.bund span::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #fff;grid-row:span 2}
+.bund input:checked+span{border-color:var(--gold);background:#ffffff14}.bund input:checked+span::before{background:var(--gold);box-shadow:inset 0 0 0 4px var(--pine)}
+.bund b{font:600 18px Fredoka,sans-serif}.bund small{grid-column:2;color:#d5e5dd;font-size:14px}
+.bund em{font-style:normal;text-align:right;grid-row:span 2;font:700 20px Fredoka,sans-serif;white-space:nowrap}.bund em s{display:block;font:400 14px "Nunito Sans";color:#d5e5dd}
+.bund .flag{position:absolute;top:-11px;right:14px;background:var(--gold);color:#1d1a19;font:800 12px "Nunito Sans";padding:2px 10px;border-radius:999px}
+.gift{display:flex;gap:10px;align-items:center;margin:18px 0;font-weight:700;cursor:pointer}.gift input{width:22px;height:22px;accent-color:var(--gold)}
+.ship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;font-size:13px;font-weight:700;text-align:center;color:#d5e5dd}
+.ship div{background:#ffffff12;border-radius:12px;padding:10px 6px}.ship b{display:block;color:#fff;font-size:15px}
+/* compare */
+.scroll{overflow-x:auto;margin-top:28px;border-radius:20px}.scroll table{margin-top:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;margin-top:28px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{font-family:Fredoka,sans-serif;font-size:17px;background:var(--soft)}thead th:nth-child(2){background:var(--red);color:#fff}
+.y{color:#16a34a;font-weight:800}.n{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:10px 6px}thead th{font-size:14px}}
+/* videos */
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:28px}
+.reel{flex:0 0 clamp(200px,23%,260px);scroll-snap-align:start;aspect-ratio:9/16;border-radius:20px;background:linear-gradient(160deg,var(--pine),#1f5b47);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.reel:nth-child(even){background:linear-gradient(160deg,var(--redd),var(--red))}
+.reel p{font:600 17px/1.25 Fredoka,sans-serif;text-align:center;text-shadow:0 1px 6px #0006}
+.reel .pl{width:56px;height:56px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;margin:0 auto}
+.reel small{text-align:center;opacity:.75;font-size:13px}
+.arrows{display:flex;gap:10px;justify-content:flex-end}.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* reviews */
+.rv{border:2px dashed var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.rv .sk{height:12px;border-radius:6px;background:var(--line);margin:10px 0}.rv .sk.s{width:60%}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* guarantee */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;background:var(--soft);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.seal{width:150px;height:150px}
+@media(max-width:600px){.guar{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;padding:18px 20px;font:600 18px Fredoka,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;margin:0;color:var(--mute)}
+.faq{max-width:820px;margin:28px auto 0}
+/* xmas + footer */
+.xmas{background:var(--red);color:#fff;text-align:center}.xmas .lead{color:#ffe3e1;margin-inline:auto}
+.xmas .btn{background:#fff;color:var(--red);box-shadow:0 6px 0 #f3c6c3}
+footer{background:#0b1d16;color:#c7d6cf;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+footer h3{color:#fff;font-size:17px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+.pay{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pay span{background:#ffffff14;border-radius:6px;padding:4px 8px;font-weight:700;font-size:12px}
+/* sticky + drawer */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}.sticky .btn{flex:1;min-height:48px;font-size:16px}
+@media(max-width:860px){.sticky{display:flex}}
+.ov{position:fixed;inset:0;background:#0007;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px;margin:0}.x{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
+.free{background:var(--pine);color:#fff;font-weight:700;font-size:14px;text-align:center;padding:10px}
+.items{flex:1;overflow:auto;padding:12px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.it b{display:block;font-size:15px}.it small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.up{margin:12px 20px;border:2px dashed var(--red);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.up div{flex:1;font-size:14px}.up button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
+.df{padding:16px 20px;border-top:1px solid var(--line)}.row{display:flex;justify-content:space-between;margin-bottom:6px}.row.tot{font:700 20px Fredoka,sans-serif}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;padding:16px}.modal.on{display:grid}
+.modal>div{background:var(--bg);border-radius:22px;padding:28px;max-width:440px;box-shadow:0 20px 60px #0006}
+.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:70;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="bar">Kostenloser Versand auf alle Bestellungen · Weihnachts-Sale <b>–40 %</b> · endet in <span class="t" id="cd">–</span></div>
+
+<header><nav class="nav">
+  <a class="logo" href="#top" aria-label="PfotenPop Startseite">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="#d7262f"/><circle cx="14" cy="20" r="4.5" fill="#fff"/><circle cx="26" cy="20" r="4.5" fill="#fff"/><circle cx="15" cy="21" r="2" fill="#1d1a19"/><circle cx="27" cy="21" r="2" fill="#1d1a19"/><ellipse cx="9" cy="8" rx="4" ry="6" fill="#0f3b2d" transform="rotate(-25 9 8)"/><ellipse cx="31" cy="8" rx="4" ry="6" fill="#0f3b2d" transform="rotate(25 31 8)"/></svg>
+    Pfoten<span>Pop</span></a>
+  <div class="links"><a href="#so-gehts">So funktioniert’s</a><a href="#shop">Shop</a><a href="#bewertungen">Bewertungen</a><a href="#faq">FAQ</a></div>
+  <button class="cartb" id="openCart" aria-label="Warenkorb öffnen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 4h2.5l2.2 11h10.6L21 7H6.5"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><i id="count">0</i></button>
+</nav></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap hgrid">
+  <div>
+    <span class="pill">Das Weihnachtsgeschenk für Hunde 2026</span>
+    <h1>Müder Hund, glückliches Zuhause.</h1>
+    <p class="lead">Der bewegungsaktivierte Ball, der von allein rollt, hüpft und ausweicht. Dein Hund jagt, schnüffelt und tobt sich aus, auch wenn du gerade keine Zeit hast.</p>
+    <ul class="ticks">
+      <li>Startet automatisch, sobald dein Hund ihn anstupst</li>
+      <li>Weiche, abnehmbare Plüschhülle zum Waschen</li>
+      <li>Per USB-C aufladbar, schläft nach dem Spielen von selbst ein</li>
+    </ul>
+    <div class="price"><span class="now">29,95 €</span><s>49,95 €</s><span class="save">Du sparst 40 %</span></div>
+    <a class="btn" href="#shop">Jetzt sichern, versandkostenfrei</a>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Kostenloser Versand</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>30 Tage Geld-zurück</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Sicher bezahlen</span>
+    </div>
+  </div>
+  <div class="stage" aria-label="Illustration: Hund jagt den rollenden PfotenPop-Ball">
+    <svg viewBox="0 0 600 600" role="img">
+      <defs>
+        <radialGradient id="fur" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".7" stop-color="#3b8fe0"/><stop offset="1" stop-color="#2468b3"/></radialGradient>
+        <radialGradient id="dog" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f3c387"/><stop offset="1" stop-color="#c98a4b"/></radialGradient>
+        <pattern id="fz" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M2 8q3-5 6 0t6 0" fill="none" stroke="#ffffff40" stroke-width="2"/></pattern>
+      </defs>
+      <circle cx="300" cy="300" r="270" fill="#d7262f" opacity=".1"/>
+      <g fill="#f6b81a"><path d="M95 120l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/><path d="M500 90l4 10 11 1-8 7 2 11-9-6-10 6 3-11-8-7 11-1z"/><path d="M520 300l3 8 9 1-7 6 2 9-7-5-8 5 2-9-6-6 8-1z"/></g>
+      <ellipse cx="300" cy="520" rx="240" ry="26" fill="#0f3b2d" opacity=".12"/>
+      <!-- dog -->
+      <g transform="translate(70 230)">
+        <ellipse cx="110" cy="270" rx="120" ry="16" fill="#0f3b2d" opacity=".15"/>
+        <path d="M40 260c-10-70 10-140 70-150s100 60 90 150z" fill="url(#dog)"/>
+        <ellipse cx="80" cy="262" rx="26" ry="14" fill="#f7d9b0"/><ellipse cx="150" cy="262" rx="26" ry="14" fill="#f7d9b0"/>
+        <circle cx="115" cy="80" r="74" fill="url(#dog)"/>
+        <path d="M50 40c-30 10-40 70-20 100 18-10 26-50 30-80z" fill="#9a6230"/><path d="M180 40c30 10 40 70 20 100-18-10-26-50-30-80z" fill="#9a6230"/>
+        <ellipse cx="115" cy="112" rx="40" ry="30" fill="#f7d9b0"/>
+        <circle cx="88" cy="74" r="10" fill="#1d1a19"/><circle cx="142" cy="74" r="10" fill="#1d1a19"/><circle cx="91" cy="70" r="3.5" fill="#fff"/><circle cx="145" cy="70" r="3.5" fill="#fff"/>
+        <ellipse cx="115" cy="100" rx="14" ry="10" fill="#1d1a19"/>
+        <path d="M100 120q15 14 30 0" fill="none" stroke="#1d1a19" stroke-width="4" stroke-linecap="round"/><path d="M110 124q5 18 10 0z" fill="#e5566a"/>
+        <path d="M70 150q45 22 90 0l-6 16q-39 16-78 0z" fill="#d7262f"/><circle cx="115" cy="172" r="9" fill="#f6b81a"/>
+      </g>
+      <!-- motion lines -->
+      <g stroke="#d7262f" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M560 370h-40"/><path d="M570 410h-30"/><path d="M555 450h-45"/></g>
+      <!-- ball -->
+      <g class="roll">
+        <ellipse cx="350" cy="510" rx="95" ry="14" fill="#0f3b2d" opacity=".2"/>
+        <circle cx="350" cy="405" r="105" fill="url(#fur)"/><circle cx="350" cy="405" r="105" fill="url(#fz)"/>
+        <path d="M270 340q-30-40 5-60 10 30 20 45zM430 340q30-40-5-60-10 30-20 45z" fill="#3b8fe0"/>
+        <ellipse cx="318" cy="390" rx="30" ry="34" fill="#fff"/><ellipse cx="386" cy="390" rx="30" ry="34" fill="#fff"/>
+        <circle cx="326" cy="398" r="13" fill="#1d1a19"/><circle cx="378" cy="398" r="13" fill="#1d1a19"/><circle cx="330" cy="393" r="4.5" fill="#fff"/><circle cx="382" cy="393" r="4.5" fill="#fff"/>
+        <path d="M330 448q22 14 44 0" fill="none" stroke="#1d1a19" stroke-width="5" stroke-linecap="round"/>
+        <path d="M300 300q50-40 100 0l-8 14q-42-26-84 0z" fill="#d7262f"/><circle cx="350" cy="285" r="12" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<div class="strip"><span>Kostenloser Versand</span><span>30 Tage testen</span><span>Wiederaufladbar</span><span>Waschbare Hülle</span></div>
+
+<section class="band"><div class="wrap center">
+  <h2>Gelangweilte Hunde suchen sich ihre eigene Beschäftigung.</h2>
+  <p class="lead">Meistens sind das deine Schuhe, das Sofa oder stundenlanges Bellen. Hunde brauchen nicht nur Gassi, sondern auch Kopf- und Jagdarbeit.</p>
+  <div class="grid3" style="text-align:left">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Allein zu Haus</h3><p>Während du arbeitest, sorgt der Ball für Bewegung. Weniger Frust, weniger Chaos.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c3-8 13-8 16 0"/><circle cx="12" cy="8" r="3"/></svg></div><h3>Jagdtrieb ausleben</h3><p>Unvorhersehbares Rollen und Ausweichen weckt den natürlichen Beutetrieb, ganz ohne Eichhörnchen.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><h3>Ruhige Abende</h3><p>Ausgepowerte Hunde schlafen besser. Und du hast wieder Zeit fürs Sofa.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="so-gehts" style="background:var(--soft)"><div class="wrap center">
+  <h2>So einfach geht’s</h2>
+  <p class="lead">Auspacken, einschalten, zuschauen. Keine App, kein Aufwand.</p>
+  <div class="grid3" style="text-align:left">
+    <div class="card"><div class="num">1</div><h3>Aufladen</h3><p>Den Ball per USB-C laden. Eine Ladung reicht für viele Spielrunden.</p></div>
+    <div class="card"><div class="num">2</div><h3>Hülle wählen</h3><p>Plüschhülle überziehen: Monster, Eichhörnchen, Igel oder Rentier.</p></div>
+    <div class="card"><div class="num">3</div><h3>Anstupsen</h3><p>Dein Hund berührt den Ball, er rollt los. Nach dem Spielen schaltet er in den Schlafmodus.</p></div>
+  </div>
+</div></section>
+
+<section class="band shop" id="shop"><div class="wrap">
+  <h2>Wähle dein PfotenPop-Set</h2>
+  <p class="lead">Alle Sets mit kostenlosem Versand und 30 Tagen Geld-zurück-Garantie.</p>
+  <div class="sgrid">
+    <div class="prod"><span class="tag">–40 %</span><svg viewBox="0 0 300 300" id="prodSvg" aria-label="Produktbild"></svg></div>
+    <form class="opt" id="buy">
+      <h3>1. Hülle auswählen: <span id="coverName" style="color:var(--gold)"></span></h3>
+      <div class="covers" id="covers"></div>
+      <h3>2. Menge auswählen</h3>
+      <div class="bund" id="bund"></div>
+      <label class="gift"><input type="checkbox" id="gift"> Als Geschenk verpacken (kostenlos)</label>
+      <button class="btn wide" type="submit">In den Warenkorb, <span id="btnPrice"></span></button>
+      <div class="ship"><div><b>Gratis</b>Versand</div><div><b>2–5 Tage</b>Lieferzeit</div><div><b>30 Tage</b>Rückgabe</div></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap center">
+  <h2>Warum nicht einfach ein normaler Ball?</h2>
+  <p class="lead">Weil ein normaler Ball liegen bleibt, sobald du aufhörst zu werfen.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>PfotenPop</th><th>Normaler Ball</th><th>Kauknochen</th></tr></thead>
+    <tbody>
+      <tr><td>Bewegt sich von selbst</td><td class="y">Ja</td><td class="n">Nein</td><td class="n">Nein</td></tr>
+      <tr><td>Weckt den Jagdtrieb</td><td class="y">Ja</td><td class="n">Nur mit dir</td><td class="n">Nein</td></tr>
+      <tr><td>Beschäftigt, wenn du keine Zeit hast</td><td class="y">Ja</td><td class="n">Nein</td><td class="y">Kurz</td></tr>
+      <tr><td>Waschbar und wiederverwendbar</td><td class="y">Ja</td><td class="y">Ja</td><td class="n">Nein</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+    <div><h2>PfotenPop in Aktion</h2><p class="lead" style="margin:0">Echte Hunde, echte Reaktionen. Folge uns auf Instagram und TikTok.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Zurück">‹</button><button id="next" aria-label="Weiter">›</button></div>
+  </div>
+  <div class="reels" id="reels" tabindex="0"></div>
+  <p class="note">Platzhalter: hier kommen deine eigenen Kurzvideos aus Instagram und TikTok hinein (die Texte sind Vorschläge für Hooks).</p>
+</div></section>
+
+<section class="band" id="bewertungen"><div class="wrap center">
+  <h2>Das sagen unsere Kunden</h2>
+  <p class="lead">Hier erscheinen die echten Bewertungen deiner Käufer, mit Sternen, Fotos und Videos.</p>
+  <div class="grid3" style="text-align:left">
+    <div class="rv"><b>Kundenbewertung</b><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
+    <div class="rv"><b>Kundenbewertung</b><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
+    <div class="rv"><b>Kundenbewertung</b><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
+  </div>
+  <p class="note">Platzhalter: verbinde eine Bewertungs-App (z. B. Judge.me oder Loox). Nur echte Bewertungen anzeigen.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap guar">
+  <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><g fill="#d7262f"><circle cx="80" cy="80" r="74"/></g><circle cx="80" cy="80" r="60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/><text x="80" y="76" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="38" fill="#fff">30</text><text x="80" y="100" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="16" fill="#fff">TAGE</text><text x="80" y="118" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe3e1">Geld zurück</text></svg>
+  <div><h2>Die Glücklicher-Hund-Garantie</h2><p class="lead" style="margin:0">Teste PfotenPop 30 Tage lang. Wenn dein Hund nicht begeistert ist, bekommst du dein Geld zurück. Ohne Wenn und Aber. Versand und Rücksendung kosten dich nichts.</p></div>
+</div></section>
+
+<section class="band" id="faq" style="background:var(--soft)"><div class="wrap">
+  <h2 class="center">Häufige Fragen</h2>
+  <div class="faq" id="faqList"></div>
+</div></section>
+
+<section class="band xmas"><div class="wrap">
+  <h2>Das Geschenk, über das sich Hund und Mensch freuen</h2>
+  <p class="lead">Bestelle bis zum 20. Dezember, damit dein Paket rechtzeitig unter dem Baum liegt. Versand immer kostenlos.</p>
+  <a class="btn" href="#shop">Jetzt 40 % sparen</a>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap fgrid">
+  <div><a class="logo" href="#top" style="color:#fff">Pfoten<span>Pop</span></a><p style="margin-top:10px;max-width:36ch">Spielzeug, das Hunde müde und Menschen glücklich macht. Kostenloser Versand in Deutschland, Österreich und der Schweiz.</p>
+    <div class="pay"><span>PayPal</span><span>Klarna</span><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span></div></div>
+  <div><h3>Shop</h3><a href="#shop">Smart Ball</a><a href="#shop">Ersatzhüllen</a><a href="#shop">Geschenk-Sets</a></div>
+  <div><h3>Hilfe</h3><a href="#faq">FAQ</a><a href="#">Versand (kostenlos)</a><a href="#">Rückgabe</a><a href="#">Kontakt</a></div>
+  <div><h3>Rechtliches</h3><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#">Widerrufsbelehrung</a></div>
+</div><p class="wrap" style="margin-top:28px;opacity:.6">© 2026 PfotenPop. Alle Preise inkl. MwSt., versandkostenfrei.</p></footer>
+
+<div class="sticky" id="sticky"><div><b style="font:700 20px Fredoka,sans-serif;color:var(--red)">29,95 €</b><br><s style="color:var(--mute);font-size:13px">49,95 €</s></div><a class="btn" href="#shop">Jetzt sichern</a></div>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb">
+  <div class="dh"><h2>Dein Warenkorb</h2><button class="x" id="closeCart" aria-label="Schließen">×</button></div>
+  <div class="free">Du bekommst kostenlosen Versand</div>
+  <div class="items" id="items"></div>
+  <div class="up" id="upsell"><div><b>Extra-Hülle dazu?</b><br>Rentier-Weihnachtsedition für nur 9,95 €</div><button id="addUp">Hinzufügen</button></div>
+  <div class="df"><div class="row"><span>Zwischensumme</span><span id="sub"></span></div><div class="row"><span>Versand</span><span style="color:#16a34a;font-weight:800">Kostenlos</span></div><div class="row tot"><span>Gesamt</span><span id="tot"></span></div>
+    <button class="btn wide" id="checkout" style="margin-top:10px">Zur Kasse</button></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div><h2 style="font-size:26px">Fast geschafft!</h2><p>Dies ist eine Vorschau des Shops. Der echte Checkout wird mit Shopify (oder einem anderen Zahlungsanbieter) verbunden.</p><button class="btn wide" id="mclose">Verstanden</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const COVERS=[
+  {id:'monster',name:'Blaues Monster',c1:'#7cc4ff',c2:'#2468b3',ear:'#3b8fe0'},
+  {id:'squirrel',name:'Eichhörnchen',c1:'#f3b07a',c2:'#b5622a',ear:'#c97335'},
+  {id:'hedgehog',name:'Igel',c1:'#c9a88a',c2:'#6e4c33',ear:'#8a6446'},
+  {id:'reindeer',name:'Rentier (Weihnachten)',c1:'#e26a5d',c2:'#a91a22',ear:'#8a4a2a'}];
+const BUNDLES=[
+  {q:1,name:'1 PfotenPop',sub:'Ideal zum Testen',p:29.95,o:49.95},
+  {q:2,name:'2 PfotenPop',sub:'Für Zuhause und als Geschenk',p:49.90,o:99.90,flag:'Am beliebtesten'},
+  {q:3,name:'3 PfotenPop',sub:'Für Mehrhundehaushalte',p:64.95,o:149.85,flag:'Bester Preis'}];
+const UP={key:'cover-reindeer',name:'Extra-Hülle Rentier',cover:'reindeer',p:9.95,q:1};
+
+const ball=(c,s=1)=>`<defs><radialGradient id="g${c.id}${s}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></radialGradient></defs>
+<ellipse cx="150" cy="268" rx="90" ry="12" fill="#0f3b2d" opacity=".15"/>
+<path d="M70 95q-30-45 10-60 8 32 22 48zM230 95q30-45-10-60-8 32-22 48z" fill="${c.ear}"/>
+${c.id==='reindeer'?'<path d="M95 70l-20-45M85 50l-22-6M205 70l20-45M215 50l22-6" stroke="#6e4c33" stroke-width="8" stroke-linecap="round"/>':''}
+${c.id==='hedgehog'?'<g fill="#6e4c33">'+Array.from({length:9},(_,i)=>`<path d="M${70+i*20} 80l10-30 10 30z"/>`).join('')+'</g>':''}
+<circle cx="150" cy="160" r="105" fill="url(#g${c.id}${s})"/>
+<ellipse cx="118" cy="148" rx="28" ry="32" fill="#fff"/><ellipse cx="182" cy="148" rx="28" ry="32" fill="#fff"/>
+<circle cx="125" cy="155" r="12" fill="#1d1a19"/><circle cx="175" cy="155" r="12" fill="#1d1a19"/><circle cx="129" cy="150" r="4" fill="#fff"/><circle cx="179" cy="150" r="4" fill="#fff"/>
+${c.id==='reindeer'?'<circle cx="150" cy="190" r="13" fill="#d7262f"/>':'<ellipse cx="150" cy="188" rx="10" ry="7" fill="#1d1a19"/>'}
+<path d="M128 205q22 14 44 0" fill="none" stroke="#1d1a19" stroke-width="5" stroke-linecap="round"/>`;
+
+let cover=COVERS[0],bund=BUNDLES[1];
+$('#covers').innerHTML=COVERS.map((c,i)=>`<label><input type="radio" name="cover" value="${c.id}" ${i?'':'checked'}><span><i style="background:${c.c2}"></i>${c.name}</span></label>`).join('');
+$('#bund').innerHTML=BUNDLES.map((b,i)=>`<label><input type="radio" name="bund" value="${i}" ${i===1?'checked':''}><span>${b.flag?`<span class="flag">${b.flag}</span>`:''}<b>${b.name}</b><em>${eur(b.p)}<s>${eur(b.o)}</s></em><small>${b.sub} · ${eur(b.p/b.q)} pro Stück</small></span></label>`).join('');
+const paint=()=>{$('#prodSvg').innerHTML=ball(cover,2);$('#coverName').textContent=cover.name;$('#btnPrice').textContent=eur(bund.p)};
+$('#covers').addEventListener('change',e=>{cover=COVERS.find(c=>c.id===e.target.value);paint()});
+$('#bund').addEventListener('change',e=>{bund=BUNDLES[+e.target.value];paint()});
+paint();
+
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('pp-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('pp-cart',JSON.stringify(cart))}catch(e){}};
+const render=()=>{
+  const n=cart.reduce((a,i)=>a+i.n,0),sum=cart.reduce((a,i)=>a+i.p*i.n,0);
+  $('#count').textContent=n;$('#sub').textContent=eur(sum);$('#tot').textContent=eur(sum);
+  $('#upsell').style.display=cart.length&&!cart.some(i=>i.key===UP.key)?'flex':'none';
+  $('#checkout').disabled=!cart.length;
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const c=COVERS.find(x=>x.id===i.cover);return `<div class="it"><div class="th" style="background:${c.c1}33"><svg viewBox="0 0 300 300" width="56" height="56">${ball(c,'c'+k)}</svg></div><div><b>${i.name}</b><small>${c.name}${i.gift?' · Geschenkverpackung':''}</small><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Weniger">−</button><span>${i.n}</span><button data-k="${k}" data-d="1" aria-label="Mehr">+</button></div></div><b>${eur(i.p*i.n)}</b></div>`}).join(''):'<p class="empty">Dein Warenkorb ist leer.</p>';
+};
+const add=it=>{const f=cart.find(i=>i.key===it.key);f?f.n++:cart.push({...it,n:1});save();render()};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const open=v=>{$('#drawer').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+$('#buy').addEventListener('submit',e=>{e.preventDefault();const g=$('#gift').checked;add({key:`${bund.q}-${cover.id}-${g}`,name:bund.name+' Smart Ball',cover:cover.id,p:bund.p,gift:g});toast('Zum Warenkorb hinzugefügt');open(true)});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const i=cart[+b.dataset.k];i.n+=+b.dataset.d;if(i.n<1)cart.splice(+b.dataset.k,1);save();render()});
+$('#addUp').addEventListener('click',()=>{add({key:UP.key,name:UP.name,cover:UP.cover,p:UP.p});toast('Hülle hinzugefügt')});
+$('#openCart').addEventListener('click',()=>open(true));$('#closeCart').addEventListener('click',()=>open(false));$('#ov').addEventListener('click',()=>open(false));
+$('#checkout').addEventListener('click',()=>$('#modal').classList.add('on'));$('#mclose').addEventListener('click',()=>$('#modal').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);$('#modal').classList.remove('on')}});
+render();
+
+/* reels */
+const HOOKS=['Jeder Hundepapa braucht das','POV: Dein Hund hat einen neuen besten Freund','Der beste Kauf für meinen Hund','Hundeeltern, ich habe DAS Geschenk gefunden','POV: Dein Hund ist besessen von Eichhörnchen','Die Idee hinter PfotenPop'];
+$('#reels').innerHTML=HOOKS.map(h=>`<div class="reel"><p>${h}</p><div class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><small>Video folgt</small></div>`).join('');
+const step=d=>{const r=$('#reels');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+16),behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+$('#reels').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* faq */
+const FAQ=[['Was kostet der Versand?','Nichts. Wir versenden jede Bestellung kostenlos, ohne Mindestbestellwert.'],
+['Wie lange dauert die Lieferung?','In der Regel 2–5 Werktage. Für Weihnachten empfehlen wir eine Bestellung bis zum 20. Dezember.'],
+['Ist der Ball für meinen Hund geeignet?','PfotenPop ist für kleine bis mittelgroße Hunde gedacht. Lass deinen Hund beim Spielen nicht unbeaufsichtigt, besonders wenn er gerne zerbeißt.'],
+['Wie lange hält der Akku?','Eine Ladung reicht für mehrere Spielrunden. Dank Schlafmodus spart der Ball Strom, wenn niemand mit ihm spielt.'],
+['Kann ich die Hülle waschen?','Ja. Einfach den Ball herausnehmen und die Plüschhülle per Hand oder im Schonwaschgang waschen.'],
+['Was, wenn mein Hund ihn nicht mag?','Dann greift unsere 30-Tage-Geld-zurück-Garantie. Die Rücksendung ist ebenfalls kostenlos.']];
+$('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* countdown to a real sale end */
+const END=new Date(2026,11,24,0,0,0);
+const tick=()=>{let s=Math.max(0,Math.floor((END-new Date())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  $('#cd').textContent=(END<=new Date())?'beendet':`${d} T ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`};
+tick();setInterval(tick,1000);
+
+/* sticky bar after hero */
+const hero=document.querySelector('.hero'),shop=$('#shop');
+const so=new IntersectionObserver(()=>{const hb=hero.getBoundingClientRect().bottom<0,sv=shop.getBoundingClientRect();$('#sticky').classList.toggle('on',hb&&!(sv.top<innerHeight&&sv.bottom>0))});
+so.observe(hero);so.observe(shop);
+}
+</script>
+</body>
+</html>
