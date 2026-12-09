@@ -43,6 +43,8 @@ Nicht bestätigt: „Ausverkauft + In den Warenkorb“ und „Sale ohne Preisän
 - FAQ-Versandantwort (Startseite, /pages/faq, /pages/contact): „Wir liefern derzeit nur innerhalb Deutschlands.“
 - Startseiten-SEO-Titel und -Meta: vom Inhaber im Admin eingetragen, live bestätigt
 
+**Seite „Versand & Lieferung“ (/pages/versand), live:** nur Deutschland, Lieferzeit 5–14 Werktage, Zoll-Abschnitt entfernt; neuer SEO-Titel und neue Meta-Beschreibung. Sicherung: `backups/2026-12-09/versand-vorher.md`. Die Versandrichtlinie konnte per API nicht geändert werden (fehlende Berechtigung `write_legal_policies`).
+
 ## 3. Funktionstests (Playwright gegen Live-Shop, vor Veröffentlichung)
 - www → Apex: 1×301 ✔
 - 48 Sitemap-URLs: 200, Self-Canonical, kein noindex ✔
@@ -74,7 +76,7 @@ Moto-G4-Emulation, CPU 4× gedrosselt, Netz ungedrosselt; Drittanbieter im Sandb
 GSC (90 Tage): 13 Impressionen, 2 Klicks, Ø-Position 16,9. Der Shop ist indexiert, aber kaum sichtbar.
 
 ## 5. Offene Punkte / benötigte Zugänge
-- Versandseite, Versandrichtlinie und AGB nennen weiterhin EU/USA/CA/VAE (Widerspruch zum Checkout, relevant für „Falschdarstellung“ im Merchant Center)
+- Versandrichtlinie (/policies/shipping-policy) und AGB nennen weiterhin EU/USA/CA/VAE (Widerspruch zum Checkout, relevant für „Falschdarstellung“ im Merchant Center)
 - Merchant Center: Firmenname „Jazy&Co.“ → „Paw&Co.“, Domain https://pawco.eu bestätigen, Telefonnummer, Versand nur DE
 - Lieferländer: nur DE (Texte in `kopierfertige-texte.md`) oder internationalen Versand in Shopify aktivieren
 - Domain-E-Mail einrichten, erst nach Funktionstest im Shop hinterlegen
