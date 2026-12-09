@@ -34,12 +34,14 @@ Nicht bestätigt: „Ausverkauft + In den Warenkorb“ und „Sale ohne Preisän
 - Kollektion hundebetten-boxen-gehege: SEO-Titel „Hundebetten, Hundeboxen & Gehege kaufen | Paw&Co.“
 - Meta-Beschreibung: Artikel hundebett-groesse-richtig-waehlen, hundebox-eingewoehnen-tipps
 
-**Theme (gespeichert als Version 7220f12, wartet auf Veröffentlichung):**
+**Theme (veröffentlicht am 09.12.2026 nach Freigabe):**
 - Startseite: H1 „Hundezubehör für einen entspannten Alltag mit deinem Hund.“, Subline mit Sortiment + belegtem Versandversprechen, Trust „14 Tage Widerrufsrecht“, Vergleichssektion deaktiviert, Bestseller ohne Ausverkauftes
 - Produktberater: nur Größenfrage, keine Platzhalter, ehrliche Empfehlungen je Größe mit Links; Anzeige „Größe deines Hundes: …“
 - FAQ (Startseite, /pages/faq, /pages/contact): Berater-Antwort korrigiert, Kontaktlink korrigiert, /pages/faq mit H1
 - JSON-LD: Lieferländer/Rückgabeländer = aktive Shop-Länder; Verkäufer-/Organisationsname korrekt
 - layout/theme.liquid: noindex,follow auf Suchergebnisseiten
+- FAQ-Versandantwort (Startseite, /pages/faq, /pages/contact): „Wir liefern derzeit nur innerhalb Deutschlands.“
+- Startseiten-SEO-Titel und -Meta: vom Inhaber im Admin eingetragen, live bestätigt
 
 ## 3. Funktionstests (Playwright gegen Live-Shop, vor Veröffentlichung)
 - www → Apex: 1×301 ✔
@@ -50,7 +52,15 @@ Nicht bestätigt: „Ausverkauft + In den Warenkorb“ und „Sale ohne Preisän
 - Theme-Screenshot (Desktop + Mobil) nach Änderungen: Hero, Berater, Slider korrekt dargestellt ✔
 - Checkout bis Zahlung: nicht durchgeführt (keine Testbestellung ohne Freigabe)
 
-Nach Veröffentlichung erneut zu testen: Berater alle 4 Größen, Variante/Warenkorb, JSON-LD nur DE, FAQ-H1, /search noindex.
+### Nach Veröffentlichung (live, Desktop + iPhone 13)
+- Startseite: H1 neu, Titel/Meta neu, keine Vergleichstabelle, kein „[größe]“, Bestseller ohne Ausverkauft-Hinweis ✔
+- Berater: alle 4 Größen liefern passende Empfehlung + Link (S → Kauspielzeug, M → Spielzeug-Kollektion, L/XL → Quietschball) ✔
+- Quietschball 2er-Set: Variantenwahl ändert URL, In den Warenkorb → Warenkorb 1 Artikel ✔
+- Checkout: /checkout leitet per 302 zum Shopify-Checkout weiter; Checkout-Seite selbst im Test-Sandbox nicht ladbar (shop.app gesperrt) – kein Shopfehler
+- Produkt-JSON-LD: Lieferland nur DE ✔; Name „Paw&Co.“ ✔
+- /pages/faq: H1 „Häufige Fragen“ ✔; FAQ und Kontaktseite: nur Deutschland, keine USA-Erwähnung ✔
+- /search: noindex, follow ✔; Startseite: kein robots-Meta (indexierbar) ✔
+- Keine JavaScript-Fehler ✔
 
 ## 4. Messwerte (Labor, nur „vorher“)
 Moto-G4-Emulation, CPU 4× gedrosselt, Netz ungedrosselt; Drittanbieter im Sandbox blockiert.
@@ -64,9 +74,9 @@ Moto-G4-Emulation, CPU 4× gedrosselt, Netz ungedrosselt; Drittanbieter im Sandb
 GSC (90 Tage): 13 Impressionen, 2 Klicks, Ø-Position 16,9. Der Shop ist indexiert, aber kaum sichtbar.
 
 ## 5. Offene Punkte / benötigte Zugänge
-- Freigabe zur Veröffentlichung des Themes
+- Versandseite, Versandrichtlinie und AGB nennen weiterhin EU/USA/CA/VAE (Widerspruch zum Checkout, relevant für „Falschdarstellung“ im Merchant Center)
+- Merchant Center: Firmenname „Jazy&Co.“ → „Paw&Co.“, Domain https://pawco.eu bestätigen, Telefonnummer, Versand nur DE
 - Lieferländer: nur DE (Texte in `kopierfertige-texte.md`) oder internationalen Versand in Shopify aktivieren
-- Startseiten-SEO-Titel/-Beschreibung: in Admin → Onlineshop → Einstellungen eintragen (Text vorbereitet)
 - Domain-E-Mail einrichten, erst nach Funktionstest im Shop hinterlegen
 - Merchant-Center-Zugang (Checkliste unten)
 - Judge.me-Bewertungen prüfen
